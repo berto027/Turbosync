@@ -1,0 +1,2033 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0A0A0A">
+  <meta name="description" content="Francisco Designs watch faces. Tap Turbosync to send a face to Clockology.">
+  <title>Francisco Designs Watch Faces</title>
+  <link rel="icon" href="img/turbosync-badge.jpg">
+  <style>
+    :root {
+      --bg: #0A0A0A;
+      --card: #141414;
+      --ink: #FAFAFA;
+      --muted: #C9C0B8;
+      --orange: #EC6E29;
+    }
+    * { box-sizing: border-box; }
+    html { font-size: 22px; -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: system-ui, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.4;
+    }
+    .wrap {
+      max-width: 72rem;
+      margin: 0 auto;
+      padding: 1.25rem 1rem 4rem;
+    }
+    header { text-align: center; }
+    .badge {
+      width: min(16rem, 70vw);
+      height: auto;
+      display: block;
+      margin: 0 auto 0.6rem;
+    }
+    h1 {
+      font-size: 2.35rem;
+      line-height: 1.12;
+      margin: 0 auto;
+      max-width: 18ch;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .steps {
+      text-align: left;
+      margin: 1.4rem auto 0;
+      max-width: 40rem;
+      background: var(--card);
+      border: 4px solid var(--orange);
+      border-radius: 18px;
+      padding: 1.1rem 1.2rem 1.15rem 1.1rem;
+    }
+    .steps ol {
+      margin: 0;
+      padding-left: 0;
+      list-style: none;
+    }
+    .steps li {
+      display: flex;
+      gap: 0.75rem;
+      align-items: flex-start;
+      font-size: 1.45rem;
+      font-weight: 700;
+      line-height: 1.3;
+      margin: 0.7rem 0;
+    }
+    .steps li:first-child { margin-top: 0; }
+    .steps li:last-child { margin-bottom: 0; }
+    .num {
+      flex: 0 0 auto;
+      width: 2.3rem;
+      height: 2.3rem;
+      border-radius: 50%;
+      background: var(--orange);
+      color: #0A0A0A;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+    }
+    .finder {
+      position: sticky;
+      top: 0;
+      z-index: 5;
+      background: var(--bg);
+      padding: 1.15rem 0 0.9rem;
+    }
+    label {
+      display: block;
+      font-size: 1.35rem;
+      font-weight: 800;
+      margin-bottom: 0.45rem;
+    }
+    input[type="search"] {
+      width: 100%;
+      font: inherit;
+      font-size: 1.35rem;
+      color: var(--ink);
+      background: var(--card);
+      border: 4px solid var(--orange);
+      border-radius: 14px;
+      padding: 0.75rem 0.9rem;
+      min-height: 3.6rem;
+    }
+    input[type="search"]:focus {
+      outline: 4px solid #fff;
+      outline-offset: 2px;
+    }
+    .count {
+      margin: 0.55rem 0 0;
+      color: var(--muted);
+      font-size: 1.15rem;
+      font-weight: 700;
+    }
+    .kicker {
+      color: var(--orange);
+      font-size: 1.2rem;
+      font-weight: 800;
+      margin: 0 0 0.2rem;
+    }
+    h2 {
+      font-size: 2rem;
+      line-height: 1.15;
+      margin: 0 0 0.35rem;
+      font-weight: 800;
+    }
+    .note {
+      margin: 0 0 0.9rem;
+      color: var(--muted);
+      font-size: 1.2rem;
+    }
+    .group { margin: 0 0 2.6rem; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+      gap: 1.25rem;
+    }
+    .card {
+      background: var(--card);
+      border: 3px solid rgba(236, 110, 41, 0.55);
+      border-radius: 18px;
+      padding: 0.75rem 0.75rem 1rem;
+      min-width: 0;
+    }
+    .card img {
+      width: 100%;
+      height: auto;
+      display: block;
+      background: #000;
+      border-radius: 12px;
+    }
+    h3 {
+      font-size: 1.55rem;
+      line-height: 1.2;
+      margin: 0.75rem 0.2rem 0.2rem;
+      font-weight: 800;
+      overflow-wrap: anywhere;
+    }
+    .ver {
+      color: var(--orange);
+      font-weight: 800;
+      white-space: nowrap;
+    }
+    .free {
+      display: inline-block;
+      margin: 0.35rem 0.2rem 0;
+      background: var(--orange);
+      color: #0A0A0A;
+      font-weight: 800;
+      font-size: 1.05rem;
+      padding: 0.15rem 0.65rem;
+      border-radius: 999px;
+    }
+    .actions {
+      display: flex;
+      flex-direction: column;
+      margin-top: 0.75rem;
+    }
+    .sync {
+      appearance: none;
+      -webkit-appearance: none;
+      width: 100%;
+      margin: 0;
+      background: var(--orange);
+      color: #0A0A0A;
+      font: inherit;
+      font-size: 1.45rem;
+      font-weight: 800;
+      border: none;
+      border-radius: 14px;
+      min-height: 4rem;
+      padding: 0.8rem 1rem;
+      cursor: pointer;
+    }
+    .sync:hover { filter: brightness(1.06); }
+    .sync:focus-visible, .download:focus-visible, .buy:focus-visible, a:focus-visible {
+      outline: 4px solid #fff;
+      outline-offset: 3px;
+    }
+    .sync:active { transform: scale(0.99); }
+    .download, .buy {
+      display: block;
+      text-align: center;
+      color: var(--orange);
+      font-size: 1.15rem;
+      font-weight: 800;
+      text-decoration: underline;
+      text-underline-offset: 0.18em;
+      padding: 0.7rem 0.4rem;
+      margin-top: 0.15rem;
+    }
+    .buy-only {
+      font-size: 1.35rem;
+      min-height: 3.4rem;
+    }
+    .set-note {
+      margin: 0.4rem 0.2rem 0;
+      color: var(--muted);
+      font-size: 1.15rem;
+    }
+    #none {
+      display: none;
+      font-size: 1.45rem;
+      font-weight: 700;
+      margin: 1rem 0 2rem;
+    }
+    #none.show { display: block; }
+    footer {
+      margin-top: 1rem;
+      padding-top: 1.4rem;
+      border-top: 4px solid rgba(236, 110, 41, 0.55);
+      text-align: center;
+    }
+    footer a {
+      color: var(--orange);
+      font-size: 1.35rem;
+      font-weight: 800;
+      text-underline-offset: 0.18em;
+    }
+    .top {
+      display: inline-block;
+      margin-top: 1rem;
+      color: var(--ink);
+      font-size: 1.2rem;
+      font-weight: 700;
+    }
+    [hidden] { display: none !important; }
+    @media (max-width: 40rem) {
+      html { font-size: 20px; }
+      h1 { font-size: 2.05rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <img class="badge" src="img/turbosync-badge.jpg" alt="Turbosync" width="1024" height="1024">
+      <h1>Francisco Designs Watch Faces</h1>
+      <div class="steps">
+        <ol>
+          <li><span class="num">1</span><span>Tap ⚡ Turbosync under a face.</span></li>
+          <li><span class="num">2</span><span>Choose Clockology.</span></li>
+          <li><span class="num">3</span><span>In Clockology, tap Sync.</span></li>
+        </ol>
+      </div>
+    </header>
+    <div class="finder">
+      <label for="search">Search by name</label>
+      <input id="search" type="search" placeholder="Type a face name" autocomplete="off" enterkeyhint="search">
+      <p class="count" id="count" aria-live="polite"></p>
+    </div>
+    <p id="none">No faces match that name.</p>
+    <noscript>
+      <p class="note">Turbosync needs JavaScript. Each face still has a Download file link.</p>
+    </noscript>
+    <section class="group" id="topo">
+        <h2>FD Topo</h2>
+        <p class="note">Topographic maps on a rugged, readable dial.</p>
+      <div class="grid">
+      <article class="card" data-search="fd topo — complete set bundle">
+        <img src="img/2wjrx4ok.png" alt="FD Topo — Complete Set preview" width="1280" height="720" loading="eager" decoding="async">
+        <h3>FD Topo — Complete Set</h3>
+        
+        <div class="actions">
+        <a class="buy buy-only" href="https://robfran.gumroad.com/l/vlmyv">Buy on Gumroad</a>
+        </div>
+      </article>
+      <article class="card" data-search="fd topo — huntington beach 001">
+        <img src="img/1gv0lo6j.png" alt="FD Topo — Huntington Beach preview" width="796" height="968" loading="eager" decoding="async">
+        <h3>FD Topo — Huntington Beach <span class="ver">001</span></h3>
+        
+        <div class="actions">
+        <button type="button" class="sync" data-file="FD-Topo-HB-001.clock2">⚡ Turbosync</button>
+        <a class="download" href="faces/FD-Topo-HB-001.clock2" download="FD-Topo-HB-001.clock2">Download file</a>
+        <a class="buy" href="https://robfran.gumroad.com/l/hmdkgd">Buy on Gumroad</a>
+        </div>
+      </article>
+      <article class="card" data-search="fd topo — seattle 002">
+        <img src="img/df7i7feq.png" alt="FD Topo — Seattle preview" width="796" height="968" loading="eager" decoding="async">
+        <h3>FD Topo — Seattle <span class="ver">002</span></h3>
+        
+        <div class="actions">
+        <button type="button" class="sync" data-file="FD-Topo-Seattle-002.clock2">⚡ Turbosync</button>
+        <a class="download" href="faces/FD-Topo-Seattle-002.clock2" download="FD-Topo-Seattle-002.clock2">Download file</a>
+        <a class="buy" href="https://robfran.gumroad.com/l/fkjkvh">Buy on Gumroad</a>
+        </div>
+      </article>
+      <article class="card" data-search="fd topo — grey 007">
+        <img src="img/w79dzbh6.png" alt="FD Topo — Grey preview" width="796" height="968" loading="lazy" decoding="async">
+        <h3>FD Topo — Grey <span class="ver">007</span></h3>
+        
+        <div class="actions">
+        <button type="button" class="sync" data-file="FD-Topo-007.clock2">⚡ Turbosync</button>
+        <a class="download" href="faces/FD-Topo-007.clock2" download="FD-Topo-007.clock2">Download file</a>
+        <a class="buy" href="https://robfran.gumroad.com/l/hcwkzw">Buy on Gumroad</a>
+        </div>
+      </article>
+      <article class="card" data-search="fd topo — color 002">
+        <img src="img/ubowioiq.png" alt="FD Topo — Color preview" width="796" height="968" loading="lazy" decoding="async">
+        <h3>FD Topo — Color <span class="ver">002</span></h3>
+        
+        <div class="actions">
+        <button type="button" class="sync" data-file="FD-Topo-Color-002.clock2">⚡ Turbosync</button>
+        <a class="download" href="faces/FD-Topo-Color-002.clock2" download="FD-Topo-Color-002.clock2">Download file</a>
+        <a class="buy" href="https://robfran.gumroad.com/l/yhhwj">Buy on Gumroad</a>
+        </div>
+      </article>
+      </div>
+    </section>
+    <section class="group" id="new">
+        <p class="kicker">AOG Collection</p>
+        <h2>New faces</h2>
+        <p class="note">The newest faces in the collection.</p>
+      <div class="grid">
+      <article class="card" data-search="fd tranquility 001">
+        <img src="img/gx792klb.png" alt="FD Tranquility preview" width="796" height="968" loading="lazy" decoding="async">
+        <h3>FD Tranquility <span class="ver">001</span></h3>
+        
+        <div class="actions">
+        <button type="button" class="sync" data-file="FD-Tranquility-001.clock2">⚡ Turbosync</button>
+        <a class="download" href="faces/FD-Tranquility-001.clock2" download="FD-Tranquility-001.clock2">Download file</a>
+        <a class="buy" href="https://robfran.gumroad.com/l/exnor">Buy on Gumroad</a>
+        </div>
+      </article>
+      <article class="card" data-search="fd rover 001">
+        <img src="img/gaklv2ju.png" alt="FD Rover preview" width="796" height="968" loading="lazy" decoding="async">
+        <h3>FD Rover <span class="ver">001</span></h3>
+        
+        <div class="actions">
+        <button type="button" class="sync" data-file="FD-Rover-001.clock2">⚡ Turbosync</button>
+        <a class="download" href="faces/FD-Rover-001.clock2" download="FD-Rover-001.clock2">Download file</a>
+        <a class="buy" href="https://robfran.gumroad.com/l/wqshwo">Buy on Gumroad</a>
+        </div>
+      </article>
+      <article class="card" data-search="fd shuttle 001">
+        <img src="img/jlevsgsf.png" alt="FD Shuttle preview" width="796" height="968" loading="lazy" decoding="async">
+        <h3>FD Shuttle <span class="ver">001</span></h3>
+        
+        <div class="actions">
+        <button type="button" class="sync" data-file="FD-Shuttle-001.clock2">⚡ Turbosync</button>
+        <a class="download" href="faces/FD-Shuttle-001.clock2" download="FD-Shuttle-001.clock2">Download file</a>
+        <a class="buy" href="https://robfran.gumroad.com/l/ekird">Buy on Gumroad</a>
+        </div>
+      </article>
+      <article class="card" data-search="fd skylab 001">
+        <img src="img/u8d9hmj7.png" alt="FD Skylab preview" width="796" height="968" loading="lazy" decoding="async">
+        <h3>FD Skylab <span class="ver">001</span></h3>
+        
+        <div class="actions">
+        <button type="button" class="sync" data-file="FD-Skylab-001.clock2">⚡ Turbosync</button>
+        <a class="download" href="faces/FD-Skylab-001.clock2" download="FD-Skylab-001.clock2">Download file</a>
+        <a class="buy" href="https://robfran.gumroad.com/l/qzyafb">Buy on Gumroad</a>
+        </div>
+      </article>
+      <article class="card" data-search="fd navigator 001">
+        <img src="img/aclqppkx.png" alt="FD Navigator preview" width="796" height="968" loading="lazy" decoding="async">
+        <h3>FD Navigator <span class="ver">001</span></h3>
+        
+        <div class="actions">
+        <button type="button" class="sync" data-file="FD-Navigator-001.clock2">⚡ Turbosync</button>
+        <a class="download" href="faces/FD-Navigator-001.clock2" download="FD-Navigator-001.clock2">Download file</a>
+        <a class="buy" href="https://robfran.gumroad.com/l/khazl">Buy on Gumroad</a>
+        </div>
+      </article>
+      <article class="card" data-search="fd meridian 001">
+        <img src="img/9qaowxoe.png" alt="FD Meridian preview" width="796" height="968" loading="lazy" decoding="async">
+        <h3>FD Meridian <span class="ver">001</span></h3>
+        
+        <div class="actions">
+        <button type="button" class="sync" data-file="FD-Meridian-001.clock2">⚡ Turbosync</button>
+        <a class="download" href="faces/FD-Meridian-001.clock2" download="FD-Meridian-001.clock2">Download file</a>
+        <a class="buy" href="https://robfran.gumroad.com/l/cmikq">Buy on Gumroad</a>
+        </div>
+      </article>
+      <article class="card" data-search="fd aviator xl 001">
+        <img src="img/c4yxmf2c.png" alt="FD Aviator XL preview" width="796" height="968" loading="lazy" decoding="async">
+        <h3>FD Aviator XL <span class="ver">001</span></h3>
+        
+        <div class="actions">
+        <button type="button" class="sync" data-file="FD-Aviator-XL-001.clock2">⚡ Turbosync</button>
+        <a class="download" href="faces/FD-Aviator-XL-001.clock2" download="FD-Aviator-XL-001.clock2">Download file</a>
+        <a class="buy" href="https://robfran.gumroad.com/l/qcnbwm">Buy on Gumroad</a>
+        </div>
+      </article>
+      <article class="card" data-search="fd flightdeck 001">
+        <img src="img/on3vu8hi.png" alt="FD Flightdeck preview" width="796" height="968" loading="lazy" decoding="async">
+        <h3>FD Flightdeck <span class="ver">001</span></h3>
+        
+        <div class="actions">
+        <button type="button" class="sync" data-file="FD-Flightdeck-001.clock2">⚡ Turbosync</button>
+        <a class="download" href="faces/FD-Flightdeck-001.clock2" download="FD-Flightdeck-001.clock2">Download file</a>
+        <a class="buy" href="https://robfran.gumroad.com/l/jcxjem">Buy on Gumroad</a>
+        </div>
+      </article>
+      <article class="card" data-search="fd spacewalk 001">
+        <img src="img/9c2frti3.png" alt="FD Spacewalk preview" width="796" height="968" loading="lazy" decoding="async">
+        <h3>FD Spacewalk <span class="ver">001</span></h3>
+        
+        <div class="actions">
+        <button type="button" class="sync" data-file="FD-Spacewalk-001.clock2">⚡ Turbosync</button>
+        <a class="download" href="faces/FD-Spacewalk-001.clock2" download="FD-Spacewalk-001.clock2">Download file</a>
+        <a class="buy" href="https://robfran.gumroad.com/l/lhbain">Buy on Gumroad</a>
+        </div>
+      </article>
+      <article class="card" data-search="fd afterburner 001">
+        <img src="img/vwag8trv.png" alt="FD Afterburner preview" width="796" height="968" loading="lazy" decoding="async">
+        <h3>FD Afterburner <span class="ver">001</span></h3>
+        
+        <div class="actions">
+        <button type="button" class="sync" data-file="FD-Afterburner-001.clock2">⚡ Turbosync</button>
+        <a class="download" href="faces/FD-Afterburner-001.clock2" download="FD-Afterburner-001.clock2">Download file</a>
+        </div>
+      </article>
+      <article class="card" data-search="fd commando 001">
+        <img src="img/bqmtnjad.png" alt="FD Commando preview" width="796" height="968" loading="lazy" decoding="async">
+        <h3>FD Commando <span class="ver">001</span></h3>
+        
+        <div class="actions">
+        <button type="button" class="sync" data-file="FD-Commando-001.clock2">⚡ Turbosync</button>
+        <a class="download" href="faces/FD-Commando-001.clock2" download="FD-Commando-001.clock2">Download file</a>
+        </div>
+      </article>
+      <article class="card" data-search="fd mission 002">
+        <img src="img/syxteopo.png" alt="FD Mission preview" width="796" height="968" loading="lazy" decoding="async">
+        <h3>FD Mission <span class="ver">002</span></h3>
+        
+        <div class="actions">
+        <button type="button" class="sync" data-file="FD-Mission-002.clock2">⚡ Turbosync</button>
+        <a class="download" href="faces/FD-Mission-002.clock2" download="FD-Mission-002.clock2">Download file</a>
+        <a class="buy" href="https://robfran.gumroad.com/l/iarma">Buy on Gumroad</a>
+        </div>
+      </article>
+      <article class="card" data-search="fd station 003">
+        <img src="img/5lmxcf42.png" alt="FD Station preview" width="796" height="968" loading="lazy" decoding="async">
+        <h3>FD Station <span class="ver">003</span></h3>
+        
+        <div class="actions">
+        <button type="button" class="sync" data-file="FD-Station-003.clock2">⚡ Turbosync</button>
+        <a class="download" href="faces/FD-Station-003.clock2" download="FD-Station-003.clock2">Download file</a>
+        <a class="buy" href="https://robfran.gumroad.com/l/vwjdel">Buy on Gumroad</a>
+        </div>
+      </article>
+      <article class="card" data-search="fd chrono 042">
+        <img src="img/km4fk29a.png" alt="FD Chrono preview" width="796" height="968" loading="lazy" decoding="async">
+        <h3>FD Chrono <span class="ver">042</span></h3>
+        
+        <div class="actions">
+        <button type="button" class="sync" data-file="FD-Chrono-042.clock2">⚡ Turbosync</button>
+        <a class="download" href="faces/FD-Chrono-042.clock2" download="FD-Chrono-042.clock2">Download file</a>
+        <a class="buy" href="https://robfran.gumroad.com/l/vgzcah">Buy on Gumroad</a>
+        </div>
+      </article>
+      <article class="card" data-search="fd gift of time 028">
+        <img src="img/ei62qo5l.png" alt="FD Gift of Time preview" width="796" height="968" loading="lazy" decoding="async">
+        <h3>FD Gift of Time <span class="ver">028</span></h3>
+        
+        <div class="actions">
+        <button type="button" class="sync" data-file="FD-Gift-of-Time-028.clock2">⚡ Turbosync</button>
+        <a class="download" href="faces/FD-Gift-of-Time-028.clock2" download="FD-Gift-of-Time-028.clock2">Download file</a>
+        <a class="buy" href="https://robfran.gumroad.com/l/pkrihq">Buy on Gumroad</a>
+        </div>
+      </article>
+      <article class="card" data-search="fd engine gauge 118">
+        <img src="img/sflotnpk.png" alt="FD Engine Gauge preview" width="410" height="502" loading="lazy" decoding="async">
+        <h3>FD Engine Gauge <span class="ver">118</span></h3>
+        
+        <div class="actions">
+        <button type="button" class="sync" data-file="FD-Engine-Gauge-118.clock2">⚡ Turbosync</button>
+        <a class="download" href="faces/FD-Engine-Gauge-118.clock2" download="FD-Engine-Gauge-118.clock2">Download file</a>
+        <a class="buy" href="https://robfran.gumroad.com/l/yzmcuu">Buy on Gumroad</a>
+        </div>
+      </article>
+      <article class="card" data-search="fd tactical modular 001">
+        <img src="img/pd13cenh.png" alt="FD Tactical Modular preview" width="410" height="502" loading="lazy" decoding="async">
+        <h3>FD Tactical Modular <span class="ver">001</span></h3>
+        
+        <div class="actions">
+        <button type="button" class="sync" data-file="FD-Tactical-Modular-001.clock2">⚡ Turbosync</button>
+        <a class="download" href="faces/FD-Tactical-Modular-001.clock2" download="FD-Tactical-Modular-001.clock2">Download file</a>
+        </div>
+      </article>
+      <article class="card" data-search="fd engine digital 001">
+        <img src="img/fka27v5n.png" alt="FD Engine Digital preview" width="410" height="502" loading="lazy" decoding="async">
+        <h3>FD Engine Digital <span class="ver">001</span></h3>
+        
+        <div class="actions">
+        <button type="button" class="sync" data-file="FD-Engine-Digital-001.clock2">⚡ Turbosync</button>
+        <a class="download" href="faces/FD-Engine-Digital-001.clock2" download="FD-Engine-Digital-001.clock2">Download file</a>
+        </div>
+      </article>
+      <article class="card" data-search="fd engine gauge 117">
+        <img src="img/5ll1hnbi.png" alt="FD Engine Gauge preview" width="410" height="502" loading="lazy" decoding="async">
+        <h3>FD Engine Gauge <span class="ver">117</span></h3>
+        
+        <div class="actions">
+        <button type="button" class="sync" data-file="FD-Engine-Gauge-117.clock2">⚡ Turbosync</button>
+        <a class="download" href="faces/FD-Engine-Gauge-117.clock2" download="FD-Engine-Gauge-117.clock2">Download file</a>
+        </div>
+      </article>
+      <article class="card" data-search="fd engine gauge 116">
+        <img src="img/c43efdfu.png" alt="FD Engine Gauge preview" width="410" height="502" loading="lazy" decoding="async">
+        <h3>FD Engine Gauge <span class="ver">116</span></h3>
+        
+        <div class="actions">
+        <button type="button" class="sync" data-file="FD-Engine-Gauge-116.clock2">⚡ Turbosync</button>
+        <a class="download" href="faces/FD-Engine-Gauge-116.clock2" download="FD-Engine-Gauge-116.clock2">Download file</a>
+        </div>
+      </article>
+      <article class="card" data-search="fd engine gauge 115">
+        <img src="img/a8apfcie.png" alt="FD Engine Gauge preview" width="410" height="502" loading="lazy" decoding="async">
+        <h3>FD Engine Gauge <span class="ver">115</span></h3>
+        
+        <div class="actions">
+        <button type="button" class="sync" data-file="FD-Engine-Gauge-115.clock2">⚡ Turbosync</button>
+        <a class="download" href="faces/FD-Engine-Gauge-115.clock2" download="FD-Engine-Gauge-115.clock2">Download file</a>
+        </div>
+      </article>
+      <article class="card" data-search="fd engine gauge 114">
+        <img src="img/gwjpizhl.png" alt="FD Engine Gauge preview" width="410" height="502" loading="lazy" decoding="async">
+        <h3>FD Engine Gauge <span class="ver">114</span></h3>
+        
+        <div class="actions">
+        <button type="button" class="sync" data-file="FD-Engine-Gauge-114.clock2">⚡ Turbosync</button>
+        <a class="download" href="faces/FD-Engine-Gauge-114.clock2" download="FD-Engine-Gauge-114.clock2">Download file</a>
+        </div>
+      </article>
+      <article class="card" data-search="fd engine gauge 113">
+        <img src="img/cm0e5clp.png" alt="FD Engine Gauge preview" width="410" height="502" loading="lazy" decoding="async">
+        <h3>FD Engine Gauge <span class="ver">113</span></h3>
+        
+        <div class="actions">
+        <button type="button" class="sync" data-file="FD-Engine-Gauge-113.clock2">⚡ Turbosync</button>
+        <a class="download" href="faces/FD-Engine-Gauge-113.clock2" download="FD-Engine-Gauge-113.clock2">Download file</a>
+        </div>
+      </article>
+      <article class="card" data-search="fd engine gauge 112">
+        <img src="img/8zgt9sw0.png" alt="FD Engine Gauge preview" width="410" height="502" loading="lazy" decoding="async">
+        <h3>FD Engine Gauge <span class="ver">112</span></h3>
+        
+        <div class="actions">
+        <button type="button" class="sync" data-file="FD-Engine-Gauge-112.clock2">⚡ Turbosync</button>
+        <a class="download" href="faces/FD-Engine-Gauge-112.clock2" download="FD-Engine-Gauge-112.clock2">Download file</a>
+        </div>
+      </article>
+      <article class="card" data-search="fd engine gauge 111">
+        <img src="img/qasmu8gz.png" alt="FD Engine Gauge preview" width="410" height="502" loading="lazy" decoding="async">
+        <h3>FD Engine Gauge <span class="ver">111</span></h3>
+        
+        <div class="actions">
+        <button type="button" class="sync" data-file="FD-Engine-Gauge-111.clock2">⚡ Turbosync</button>
+        <a class="download" href="faces/FD-Engine-Gauge-111.clock2" download="FD-Engine-Gauge-111.clock2">Download file</a>
+        </div>
+      </article>
+      <article class="card" data-search="fd engine gauge 110">
+        <img src="img/k04851zj.png" alt="FD Engine Gauge preview" width="410" height="502" loading="lazy" decoding="async">
+        <h3>FD Engine Gauge <span class="ver">110</span></h3>
+        
+        <div class="actions">
+        <button type="button" class="sync" data-file="FD-Engine-Gauge-110.clock2">⚡ Turbosync</button>
+        <a class="download" href="faces/FD-Engine-Gauge-110.clock2" download="FD-Engine-Gauge-110.clock2">Download file</a>
+        </div>
+      </article>
+      <article class="card" data-search="fd engine gauge 109">
+        <img src="img/eh366k7c.png" alt="FD Engine Gauge preview" width="410" height="502" loading="lazy" decoding="async">
+        <h3>FD Engine Gauge <span class="ver">109</span></h3>
+        
+        <div class="actions">
+        <button type="button" class="sync" data-file="FD-Engine-Gauge-109.clock2">⚡ Turbosync</button>
+        <a class="download" href="faces/FD-Engine-Gauge-109.clock2" download="FD-Engine-Gauge-109.clock2">Download file</a>
+        </div>
+      </article>
+      <article class="card" data-search="fd engine gauge 108">
+        <img src="img/j68zb0yv.png" alt="FD Engine Gauge preview" width="410" height="502" loading="lazy" decoding="async">
+        <h3>FD Engine Gauge <span class="ver">108</span></h3>
+        
+        <div class="actions">
+        <button type="button" class="sync" data-file="FD-Engine-Gauge-108.clock2">⚡ Turbosync</button>
+        <a class="download" href="faces/FD-Engine-Gauge-108.clock2" download="FD-Engine-Gauge-108.clock2">Download file</a>
+        </div>
+      </article>
+      <article class="card" data-search="fd engine gauge 107">
+        <img src="img/9v5yi3ee.png" alt="FD Engine Gauge preview" width="410" height="502" loading="lazy" decoding="async">
+        <h3>FD Engine Gauge <span class="ver">107</span></h3>
+        
+        <div class="actions">
+        <button type="button" class="sync" data-file="FD-Engine-Gauge-107.clock2">⚡ Turbosync</button>
+        <a class="download" href="faces/FD-Engine-Gauge-107.clock2" download="FD-Engine-Gauge-107.clock2">Download file</a>
+        </div>
+      </article>
+      <article class="card" data-search="fd engine gauge 106">
+        <img src="img/3d43ptar.png" alt="FD Engine Gauge preview" width="410" height="502" loading="lazy" decoding="async">
+        <h3>FD Engine Gauge <span class="ver">106</span></h3>
+        
+        <div class="actions">
+        <button type="button" class="sync" data-file="FD-Engine-Gauge-106.clock2">⚡ Turbosync</button>
+        <a class="download" href="faces/FD-Engine-Gauge-106.clock2" download="FD-Engine-Gauge-106.clock2">Download file</a>
+        </div>
+      </article>
+      <article class="card" data-search="fd engine gauge 105">
+        <img src="img/g8cjnvxm.png" alt="FD Engine Gauge preview" width="410" height="502" loading="lazy" decoding="async">
+        <h3>FD Engine Gauge <span class="ver">105</span></h3>
+        
+        <div class="actions">
+        <button type="button" class="sync" data-file="FD-Engine-Gauge-105.clock2">⚡ Turbosync</button>
+        <a class="download" href="faces/FD-Engine-Gauge-105.clock2" download="FD-Engine-Gauge-105.clock2">Download file</a>
+        </div>
+      </article>
+      <article class="card" data-search="fd engine gauge 103">
+        <img src="img/fpszqi51.png" alt="FD Engine Gauge preview" width="410" height="502" loading="lazy" decoding="async">
+        <h3>FD Engine Gauge <span class="ver">103</span></h3>
+        
+        <div class="actions">
+        <button type="button" class="sync" data-file="FD-Engine-Gauge-103.clock2">⚡ Turbosync</button>
+        <a class="download" href="faces/FD-Engine-Gauge-103.clock2" download="FD-Engine-Gauge-103.clock2">Download file</a>
+        </div>
+      </article>
+      <article class="card" data-search="fd engine gauge 098">
+        <img src="img/6wve4vac.png" alt="FD Engine Gauge preview" width="410" height="502" loading="lazy" decoding="async">
+        <h3>FD Engine Gauge <span class="ver">098</span></h3>
+        
+        <div class="actions">
+        <button type="button" class="sync" data-file="FD-Engine-Gauge-098.clock2">⚡ Turbosync</button>
+        <a class="download" href="faces/FD-Engine-Gauge-098.clock2" download="FD-Engine-Gauge-098.clock2">Download file</a>
+        </div>
+      </article>
+      <article class="card" data-search="fd engine gauge 097">
+        <img src="img/bwuni3a7.png" alt="FD Engine Gauge preview" width="410" height="502" loading="lazy" decoding="async">
+        <h3>FD Engine Gauge <span class="ver">097</span></h3>
+        
+        <div class="actions">
+        <button type="button" class="sync" data-file="FD-Engine-Gauge-097.clock2">⚡ Turbosync</button>
+        <a class="download" href="faces/FD-Engine-Gauge-097.clock2" download="FD-Engine-Gauge-097.clock2">Download file</a>
+        </div>
+      </article>
+      <article class="card" data-search="fd engine gauge 096">
+        <img src="img/gcy9s6z6.png" alt="FD Engine Gauge preview" width="410" height="502" loading="lazy" decoding="async">
+        <h3>FD Engine Gauge <span class="ver">096</span></h3>
+        
+        <div class="actions">
+        <button type="button" class="sync" data-file="FD-Engine-Gauge-096.clock2">⚡ Turbosync</button>
+        <a class="download" href="faces/FD-Engine-Gauge-096.clock2" download="FD-Engine-Gauge-096.clock2">Download file</a>
+        </div>
+      </article>
+      <article class="card" data-search="fd engine gauge 095">
+        <img src="img/yw4idoxj.png" alt="FD Engine Gauge preview" width="410" height="502" loading="lazy" decoding="async">
+        <h3>FD Engine Gauge <span class="ver">095</span></h3>
+        
+        <div class="actions">
+        <button type="button" class="sync" data-file="FD-Engine-Gauge-095.clock2">⚡ Turbosync</button>
+        <a class="download" href="faces/FD-Engine-Gauge-095.clock2" download="FD-Engine-Gauge-095.clock2">Download file</a>
+        </div>
+      </article>
+      <article class="card" data-search="fd engine gauge 093">
+        <img src="img/cxt5gx6r.png" alt="FD Engine Gauge preview" width="410" height="502" loading="lazy" decoding="async">
+        <h3>FD Engine Gauge <span class="ver">093</span></h3>
+        
+        <div class="actions">
+        <button type="button" class="sync" data-file="FD-Engine-Gauge-093.clock2">⚡ Turbosync</button>
+        <a class="download" href="faces/FD-Engine-Gauge-093.clock2" download="FD-Engine-Gauge-093.clock2">Download file</a>
+        </div>
+      </article>
+      <article class="card" data-search="fd engine gauge 092">
+        <img src="img/cxt5gx6r.png" alt="FD Engine Gauge preview" width="410" height="502" loading="lazy" decoding="async">
+        <h3>FD Engine Gauge <span class="ver">092</span></h3>
+        
+        <div class="actions">
+        <button type="button" class="sync" data-file="FD-Engine-Gauge-092.clock2">⚡ Turbosync</button>
+        <a class="download" href="faces/FD-Engine-Gauge-092.clock2" download="FD-Engine-Gauge-092.clock2">Download file</a>
+        </div>
+      </article>
+      <article class="card" data-search="fd engine gauge 091">
+        <img src="img/cxt5gx6r.png" alt="FD Engine Gauge preview" width="410" height="502" loading="lazy" decoding="async">
+        <h3>FD Engine Gauge <span class="ver">091</span></h3>
+        
+        <div class="actions">
+        <button type="button" class="sync" data-file="FD-Engine-Gauge-091.clock2">⚡ Turbosync</button>
+        <a class="download" href="faces/FD-Engine-Gauge-091.clock2" download="FD-Engine-Gauge-091.clock2">Download file</a>
+        </div>
+      </article>
+      <article class="card" data-search="fd engine gauge 090">
+        <img src="img/lfky2vv0.png" alt="FD Engine Gauge preview" width="410" height="502" loading="lazy" decoding="async">
+        <h3>FD Engine Gauge <span class="ver">090</span></h3>
+        
+        <div class="actions">
+        <button type="button" class="sync" data-file="FD-Engine-Gauge-090.clock2">⚡ Turbosync</button>
+        <a class="download" href="faces/FD-Engine-Gauge-090.clock2" download="FD-Engine-Gauge-090.clock2">Download file</a>
+        </div>
+      </article>
+      <article class="card" data-search="fd engine gauge 089">
+        <img src="img/icuo00g7.png" alt="FD Engine Gauge preview" width="410" height="502" loading="lazy" decoding="async">
+        <h3>FD Engine Gauge <span class="ver">089</span></h3>
+        
+        <div class="actions">
+        <button type="button" class="sync" data-file="FD-Engine-Gauge-089.clock2">⚡ Turbosync</button>
+        <a class="download" href="faces/FD-Engine-Gauge-089.clock2" download="FD-Engine-Gauge-089.clock2">Download file</a>
+        </div>
+      </article>
+      <article class="card" data-search="fd engine gauge 088">
+        <img src="img/3bj8xc6c.png" alt="FD Engine Gauge preview" width="410" height="502" loading="lazy" decoding="async">
+        <h3>FD Engine Gauge <span class="ver">088</span></h3>
+        
+        <div class="actions">
+        <button type="button" class="sync" data-file="FD-Engine-Gauge-088.clock2">⚡ Turbosync</button>
+        <a class="download" href="faces/FD-Engine-Gauge-088.clock2" download="FD-Engine-Gauge-088.clock2">Download file</a>
+        </div>
+      </article>
+      <article class="card" data-search="fd engine gauge 087">
+        <img src="img/ynyflvts.png" alt="FD Engine Gauge preview" width="410" height="502" loading="lazy" decoding="async">
+        <h3>FD Engine Gauge <span class="ver">087</span></h3>
+        
+        <div class="actions">
+        <button type="button" class="sync" data-file="FD-Engine-Gauge-087.clock2">⚡ Turbosync</button>
+        <a class="download" href="faces/FD-Engine-Gauge-087.clock2" download="FD-Engine-Gauge-087.clock2">Download file</a>
+        </div>
+      </article>
+      <article class="card" data-search="fd engine gauge 086">
+        <img src="img/cvri1vkk.png" alt="FD Engine Gauge preview" width="410" height="502" loading="lazy" decoding="async">
+        <h3>FD Engine Gauge <span class="ver">086</span></h3>
+        
+        <div class="actions">
+        <button type="button" class="sync" data-file="FD-Engine-Gauge-086.clock2">⚡ Turbosync</button>
+        <a class="download" href="faces/FD-Engine-Gauge-086.clock2" download="FD-Engine-Gauge-086.clock2">Download file</a>
+        </div>
+      </article>
+      <article class="card" data-search="fd engine gauge 085">
+        <img src="img/vm3w1dn9.png" alt="FD Engine Gauge preview" width="410" height="502" loading="lazy" decoding="async">
+        <h3>FD Engine Gauge <span class="ver">085</span></h3>
+        
+        <div class="actions">
+        <button type="button" class="sync" data-file="FD-Engine-Gauge-085.clock2">⚡ Turbosync</button>
+        <a class="download" href="faces/FD-Engine-Gauge-085.clock2" download="FD-Engine-Gauge-085.clock2">Download file</a>
+        </div>
+      </article>
+      <article class="card" data-search="fd engine gauge 084">
+        <img src="img/o8nymhpg.png" alt="FD Engine Gauge preview" width="410" height="502" loading="lazy" decoding="async">
+        <h3>FD Engine Gauge <span class="ver">084</span></h3>
+        
+        <div class="actions">
+        <button type="button" class="sync" data-file="FD-Engine-Gauge-084.clock2">⚡ Turbosync</button>
+        <a class="download" href="faces/FD-Engine-Gauge-084.clock2" download="FD-Engine-Gauge-084.clock2">Download file</a>
+        </div>
+      </article>
+      <article class="card" data-search="fd engine gauge 083">
+        <img src="img/vm3w1dn9.png" alt="FD Engine Gauge preview" width="410" height="502" loading="lazy" decoding="async">
+        <h3>FD Engine Gauge <span class="ver">083</span></h3>
+        
+        <div class="actions">
+        <button type="button" class="sync" data-file="FD-Engine-Gauge-083.clock2">⚡ Turbosync</button>
+        <a class="download" href="faces/FD-Engine-Gauge-083.clock2" download="FD-Engine-Gauge-083.clock2">Download file</a>
+        </div>
+      </article>
+      <article class="card" data-search="fd engine gauge 082">
+        <img src="img/9nqmw002.png" alt="FD Engine Gauge preview" width="410" height="502" loading="lazy" decoding="async">
+        <h3>FD Engine Gauge <span class="ver">082</span></h3>
+        
+        <div class="actions">
+        <button type="button" class="sync" data-file="FD-Engine-Gauge-082.clock2">⚡ Turbosync</button>
+        <a class="download" href="faces/FD-Engine-Gauge-082.clock2" download="FD-Engine-Gauge-082.clock2">Download file</a>
+        </div>
+      </article>
+      <article class="card" data-search="fd engine gauge 081">
+        <img src="img/b282c72w.png" alt="FD Engine Gauge preview" width="410" height="502" loading="lazy" decoding="async">
+        <h3>FD Engine Gauge <span class="ver">081</span></h3>
+        
+        <div class="actions">
+        <button type="button" class="sync" data-file="FD-Engine-Gauge-081.clock2">⚡ Turbosync</button>
+        <a class="download" href="faces/FD-Engine-Gauge-081.clock2" download="FD-Engine-Gauge-081.clock2">Download file</a>
+        </div>
+      </article>
+      <article class="card" data-search="fd engine gauge 080">
+        <img src="img/b4z25se8.png" alt="FD Engine Gauge preview" width="410" height="502" loading="lazy" decoding="async">
+        <h3>FD Engine Gauge <span class="ver">080</span></h3>
+        
+        <div class="actions">
+        <button type="button" class="sync" data-file="FD-Engine-Gauge-080.clock2">⚡ Turbosync</button>
+        <a class="download" href="faces/FD-Engine-Gauge-080.clock2" download="FD-Engine-Gauge-080.clock2">Download file</a>
+        </div>
+      </article>
+      <article class="card" data-search="fd engine gauge 079">
+        <img src="img/eil8opcj.png" alt="FD Engine Gauge preview" width="410" height="502" loading="lazy" decoding="async">
+        <h3>FD Engine Gauge <span class="ver">079</span></h3>
+        
+        <div class="actions">
+        <button type="button" class="sync" data-file="FD-Engine-Gauge-079.clock2">⚡ Turbosync</button>
+        <a class="download" href="faces/FD-Engine-Gauge-079.clock2" download="FD-Engine-Gauge-079.clock2">Download file</a>
+        </div>
+      </article>
+      <article class="card" data-search="fd engine gauge 078">
+        <img src="img/eil8opcj.png" alt="FD Engine Gauge preview" width="410" height="502" loading="lazy" decoding="async">
+        <h3>FD Engine Gauge <span class="ver">078</span></h3>
+        
+        <div class="actions">
+        <button type="button" class="sync" data-file="FD-Engine-Gauge-078.clock2">⚡ Turbosync</button>
+        <a class="download" href="faces/FD-Engine-Gauge-078.clock2" download="FD-Engine-Gauge-078.clock2">Download file</a>
+        </div>
+      </article>
+      <article class="card" data-search="fd engine gauge 077">
+        <img src="img/q54c2fhc.png" alt="FD Engine Gauge preview" width="410" height="502" loading="lazy" decoding="async">
+        <h3>FD Engine Gauge <span class="ver">077</span></h3>
+        
+        <div class="actions">
+        <button type="button" class="sync" data-file="FD-Engine-Gauge-077.clock2">⚡ Turbosync</button>
+        <a class="download" href="faces/FD-Engine-Gauge-077.clock2" download="FD-Engine-Gauge-077.clock2">Download file</a>
+        </div>
+      </article>
+      <article class="card" data-search="fd engine gauge 076">
+        <img src="img/6zfts2mp.png" alt="FD Engine Gauge preview" width="410" height="502" loading="lazy" decoding="async">
+        <h3>FD Engine Gauge <span class="ver">076</span></h3>
+        
+        <div class="actions">
+        <button type="button" class="sync" data-file="FD-Engine-Gauge-076.clock2">⚡ Turbosync</button>
+        <a class="download" href="faces/FD-Engine-Gauge-076.clock2" download="FD-Engine-Gauge-076.clock2">Download file</a>
+        </div>
+      </article>
+      <article class="card" data-search="fd engine gauge 075">
+        <img src="img/knlu2agi.png" alt="FD Engine Gauge preview" width="410" height="502" loading="lazy" decoding="async">
+        <h3>FD Engine Gauge <span class="ver">075</span></h3>
+        
+        <div class="actions">
+        <button type="button" class="sync" data-file="FD-Engine-Gauge-075.clock2">⚡ Turbosync</button>
+        <a class="download" href="faces/FD-Engine-Gauge-075.clock2" download="FD-Engine-Gauge-075.clock2">Download file</a>
+        </div>
+      </article>
+      <article class="card" data-search="fd engine gauge 074">
+        <img src="img/rcn9x4bz.png" alt="FD Engine Gauge preview" width="410" height="502" loading="lazy" decoding="async">
+        <h3>FD Engine Gauge <span class="ver">074</span></h3>
+        
+        <div class="actions">
+        <button type="button" class="sync" data-file="FD-Engine-Gauge-074.clock2">⚡ Turbosync</button>
+        <a class="download" href="faces/FD-Engine-Gauge-074.clock2" download="FD-Engine-Gauge-074.clock2">Download file</a>
+        </div>
+      </article>
+      <article class="card" data-search="fd engine gauge 073">
+        <img src="img/9vueih7p.png" alt="FD Engine Gauge preview" width="410" height="502" loading="lazy" decoding="async">
+        <h3>FD Engine Gauge <span class="ver">073</span></h3>
+        
+        <div class="actions">
+        <button type="button" class="sync" data-file="FD-Engine-Gauge-073.clock2">⚡ Turbosync</button>
+        <a class="download" href="faces/FD-Engine-Gauge-073.clock2" download="FD-Engine-Gauge-073.clock2">Download file</a>
+        </div>
+      </article>
+      <article class="card" data-search="fd engine gauge 072">
+        <img src="img/yero6j0i.png" alt="FD Engine Gauge preview" width="410" height="502" loading="lazy" decoding="async">
+        <h3>FD Engine Gauge <span class="ver">072</span></h3>
+        
+        <div class="actions">
+        <button type="button" class="sync" data-file="FD-Engine-Gauge-072.clock2">⚡ Turbosync</button>
+        <a class="download" href="faces/FD-Engine-Gauge-072.clock2" download="FD-Engine-Gauge-072.clock2">Download file</a>
+        </div>
+      </article>
+      <article class="card" data-search="fd engine gauge 071">
+        <img src="img/zxbmlidv.png" alt="FD Engine Gauge preview" width="410" height="502" loading="lazy" decoding="async">
+        <h3>FD Engine Gauge <span class="ver">071</span></h3>
+        
+        <div class="actions">
+        <button type="button" class="sync" data-file="FD-Engine-Gauge-071.clock2">⚡ Turbosync</button>
+        <a class="download" href="faces/FD-Engine-Gauge-071.clock2" download="FD-Engine-Gauge-071.clock2">Download file</a>
+        </div>
+      </article>
+      <article class="card" data-search="fd engine gauge 070">
+        <img src="img/nhvj7qfs.png" alt="FD Engine Gauge preview" width="410" height="502" loading="lazy" decoding="async">
+        <h3>FD Engine Gauge <span class="ver">070</span></h3>
+        
+        <div class="actions">
+        <button type="button" class="sync" data-file="FD-Engine-Gauge-070.clock2">⚡ Turbosync</button>
+        <a class="download" href="faces/FD-Engine-Gauge-070.clock2" download="FD-Engine-Gauge-070.clock2">Download file</a>
+        </div>
+      </article>
+      <article class="card" data-search="fd engine gauge 069">
+        <img src="img/4yfwmbqt.png" alt="FD Engine Gauge preview" width="410" height="502" loading="lazy" decoding="async">
+        <h3>FD Engine Gauge <span class="ver">069</span></h3>
+        
+        <div class="actions">
+        <button type="button" class="sync" data-file="FD-Engine-Gauge-069.clock2">⚡ Turbosync</button>
+        <a class="download" href="faces/FD-Engine-Gauge-069.clock2" download="FD-Engine-Gauge-069.clock2">Download file</a>
+        </div>
+      </article>
+      <article class="card" data-search="fd engine gauge 068">
+        <img src="img/m0eu76wj.png" alt="FD Engine Gauge preview" width="410" height="502" loading="lazy" decoding="async">
+        <h3>FD Engine Gauge <span class="ver">068</span></h3>
+        
+        <div class="actions">
+        <button type="button" class="sync" data-file="FD-Engine-Gauge-068.clock2">⚡ Turbosync</button>
+        <a class="download" href="faces/FD-Engine-Gauge-068.clock2" download="FD-Engine-Gauge-068.clock2">Download file</a>
+        </div>
+      </article>
+      <article class="card" data-search="fd engine gauge 067">
+        <img src="img/xmyutyk4.png" alt="FD Engine Gauge preview" width="410" height="502" loading="lazy" decoding="async">
+        <h3>FD Engine Gauge <span class="ver">067</span></h3>
+        
+        <div class="actions">
+        <button type="button" class="sync" data-file="FD-Engine-Gauge-067.clock2">⚡ Turbosync</button>
+        <a class="download" href="faces/FD-Engine-Gauge-067.clock2" download="FD-Engine-Gauge-067.clock2">Download file</a>
+        </div>
+      </article>
+      <article class="card" data-search="fd engine gauge 066">
+        <img src="img/7mnnsaqw.png" alt="FD Engine Gauge preview" width="410" height="502" loading="lazy" decoding="async">
+        <h3>FD Engine Gauge <span class="ver">066</span></h3>
+        
+        <div class="actions">
+        <button type="button" class="sync" data-file="FD-Engine-Gauge-066.clock2">⚡ Turbosync</button>
+        <a class="download" href="faces/FD-Engine-Gauge-066.clock2" download="FD-Engine-Gauge-066.clock2">Download file</a>
+        </div>
+      </article>
+      <article class="card" data-search="fd engine gauge 065">
+        <img src="img/om3ta8xb.png" alt="FD Engine Gauge preview" width="410" height="502" loading="lazy" decoding="async">
+        <h3>FD Engine Gauge <span class="ver">065</span></h3>
+        
+        <div class="actions">
+        <button type="button" class="sync" data-file="FD-Engine-Gauge-065.clock2">⚡ Turbosync</button>
+        <a class="download" href="faces/FD-Engine-Gauge-065.clock2" download="FD-Engine-Gauge-065.clock2">Download file</a>
+        </div>
+      </article>
+      <article class="card" data-search="fd engine gauge 064">
+        <img src="img/6hg57mvs.png" alt="FD Engine Gauge preview" width="410" height="502" loading="lazy" decoding="async">
+        <h3>FD Engine Gauge <span class="ver">064</span></h3>
+        
+        <div class="actions">
+        <button type="button" class="sync" data-file="FD-Engine-Gauge-064.clock2">⚡ Turbosync</button>
+        <a class="download" href="faces/FD-Engine-Gauge-064.clock2" download="FD-Engine-Gauge-064.clock2">Download file</a>
+        </div>
+      </article>
+      <article class="card" data-search="fd engine gauge 063">
+        <img src="img/2c6zglgz.png" alt="FD Engine Gauge preview" width="410" height="502" loading="lazy" decoding="async">
+        <h3>FD Engine Gauge <span class="ver">063</span></h3>
+        
+        <div class="actions">
+        <button type="button" class="sync" data-file="FD-Engine-Gauge-063.clock2">⚡ Turbosync</button>
+        <a class="download" href="faces/FD-Engine-Gauge-063.clock2" download="FD-Engine-Gauge-063.clock2">Download file</a>
+        </div>
+      </article>
+      <article class="card" data-search="fd engine gauge 062">
+        <img src="img/qwwgrt6s.png" alt="FD Engine Gauge preview" width="410" height="502" loading="lazy" decoding="async">
+        <h3>FD Engine Gauge <span class="ver">062</span></h3>
+        
+        <div class="actions">
+        <button type="button" class="sync" data-file="FD-Engine-Gauge-062.clock2">⚡ Turbosync</button>
+        <a class="download" href="faces/FD-Engine-Gauge-062.clock2" download="FD-Engine-Gauge-062.clock2">Download file</a>
+        </div>
+      </article>
+      <article class="card" data-search="fd engine gauge 061">
+        <img src="img/w9c65tss.png" alt="FD Engine Gauge preview" width="410" height="502" loading="lazy" decoding="async">
+        <h3>FD Engine Gauge <span class="ver">061</span></h3>
+        
+        <div class="actions">
+        <button type="button" class="sync" data-file="FD-Engine-Gauge-061.clock2">⚡ Turbosync</button>
+        <a class="download" href="faces/FD-Engine-Gauge-061.clock2" download="FD-Engine-Gauge-061.clock2">Download file</a>
+        </div>
+      </article>
+      <article class="card" data-search="fd engine gauge 060">
+        <img src="img/993j0op2.png" alt="FD Engine Gauge preview" width="410" height="502" loading="lazy" decoding="async">
+        <h3>FD Engine Gauge <span class="ver">060</span></h3>
+        
+        <div class="actions">
+        <button type="button" class="sync" data-file="FD-Engine-Gauge-060.clock2">⚡ Turbosync</button>
+        <a class="download" href="faces/FD-Engine-Gauge-060.clock2" download="FD-Engine-Gauge-060.clock2">Download file</a>
+        </div>
+      </article>
+      <article class="card" data-search="fd engine gauge 059">
+        <img src="img/rd0dze5z.png" alt="FD Engine Gauge preview" width="410" height="502" loading="lazy" decoding="async">
+        <h3>FD Engine Gauge <span class="ver">059</span></h3>
+        
+        <div class="actions">
+        <button type="button" class="sync" data-file="FD-Engine-Gauge-059.clock2">⚡ Turbosync</button>
+        <a class="download" href="faces/FD-Engine-Gauge-059.clock2" download="FD-Engine-Gauge-059.clock2">Download file</a>
+        </div>
+      </article>
+      <article class="card" data-search="fd engine gauge 058">
+        <img src="img/7gikxmu3.png" alt="FD Engine Gauge preview" width="410" height="502" loading="lazy" decoding="async">
+        <h3>FD Engine Gauge <span class="ver">058</span></h3>
+        
+        <div class="actions">
+        <button type="button" class="sync" data-file="FD-Engine-Gauge-058.clock2">⚡ Turbosync</button>
+        <a class="download" href="faces/FD-Engine-Gauge-058.clock2" download="FD-Engine-Gauge-058.clock2">Download file</a>
+        </div>
+      </article>
+      <article class="card" data-search="fd engine gauge 057">
+        <img src="img/whhn1gqg.png" alt="FD Engine Gauge preview" width="410" height="502" loading="lazy" decoding="async">
+        <h3>FD Engine Gauge <span class="ver">057</span></h3>
+        
+        <div class="actions">
+        <button type="button" class="sync" data-file="FD-Engine-Gauge-057.clock2">⚡ Turbosync</button>
+        <a class="download" href="faces/FD-Engine-Gauge-057.clock2" download="FD-Engine-Gauge-057.clock2">Download file</a>
+        </div>
+      </article>
+      <article class="card" data-search="fd engine gauge 056">
+        <img src="img/5hcja9y1.png" alt="FD Engine Gauge preview" width="410" height="502" loading="lazy" decoding="async">
+        <h3>FD Engine Gauge <span class="ver">056</span></h3>
+        
+        <div class="actions">
+        <button type="button" class="sync" data-file="FD-Engine-Gauge-056.clock2">⚡ Turbosync</button>
+        <a class="download" href="faces/FD-Engine-Gauge-056.clock2" download="FD-Engine-Gauge-056.clock2">Download file</a>
+        </div>
+      </article>
+      <article class="card" data-search="fd engine gauge 055">
+        <img src="img/kz4j4h5h.png" alt="FD Engine Gauge preview" width="410" height="502" loading="lazy" decoding="async">
+        <h3>FD Engine Gauge <span class="ver">055</span></h3>
+        
+        <div class="actions">
+        <button type="button" class="sync" data-file="FD-Engine-Gauge-055.clock2">⚡ Turbosync</button>
+        <a class="download" href="faces/FD-Engine-Gauge-055.clock2" download="FD-Engine-Gauge-055.clock2">Download file</a>
+        </div>
+      </article>
+      <article class="card" data-search="fd engine gauge 054">
+        <img src="img/t59pyk4q.png" alt="FD Engine Gauge preview" width="410" height="502" loading="lazy" decoding="async">
+        <h3>FD Engine Gauge <span class="ver">054</span></h3>
+        
+        <div class="actions">
+        <button type="button" class="sync" data-file="FD-Engine-Gauge-054.clock2">⚡ Turbosync</button>
+        <a class="download" href="faces/FD-Engine-Gauge-054.clock2" download="FD-Engine-Gauge-054.clock2">Download file</a>
+        </div>
+      </article>
+      <article class="card" data-search="fd engine gauge 053">
+        <img src="img/1o282aqz.png" alt="FD Engine Gauge preview" width="410" height="502" loading="lazy" decoding="async">
+        <h3>FD Engine Gauge <span class="ver">053</span></h3>
+        
+        <div class="actions">
+        <button type="button" class="sync" data-file="FD-Engine-Gauge-053.clock2">⚡ Turbosync</button>
+        <a class="download" href="faces/FD-Engine-Gauge-053.clock2" download="FD-Engine-Gauge-053.clock2">Download file</a>
+        </div>
+      </article>
+      <article class="card" data-search="fd engine gauge 052">
+        <img src="img/rizsrds0.png" alt="FD Engine Gauge preview" width="410" height="502" loading="lazy" decoding="async">
+        <h3>FD Engine Gauge <span class="ver">052</span></h3>
+        
+        <div class="actions">
+        <button type="button" class="sync" data-file="FD-Engine-Gauge-052.clock2">⚡ Turbosync</button>
+        <a class="download" href="faces/FD-Engine-Gauge-052.clock2" download="FD-Engine-Gauge-052.clock2">Download file</a>
+        </div>
+      </article>
+      <article class="card" data-search="fd engine gauge 051">
+        <img src="img/gb1ipyu7.png" alt="FD Engine Gauge preview" width="410" height="502" loading="lazy" decoding="async">
+        <h3>FD Engine Gauge <span class="ver">051</span></h3>
+        
+        <div class="actions">
+        <button type="button" class="sync" data-file="FD-Engine-Gauge-051.clock2">⚡ Turbosync</button>
+        <a class="download" href="faces/FD-Engine-Gauge-051.clock2" download="FD-Engine-Gauge-051.clock2">Download file</a>
+        </div>
+      </article>
+      <article class="card" data-search="fd engine gauge 050">
+        <img src="img/z51xmcz4.png" alt="FD Engine Gauge preview" width="410" height="502" loading="lazy" decoding="async">
+        <h3>FD Engine Gauge <span class="ver">050</span></h3>
+        
+        <div class="actions">
+        <button type="button" class="sync" data-file="FD-Engine-Gauge-050.clock2">⚡ Turbosync</button>
+        <a class="download" href="faces/FD-Engine-Gauge-050.clock2" download="FD-Engine-Gauge-050.clock2">Download file</a>
+        </div>
+      </article>
+      <article class="card" data-search="fd engine gauge 049">
+        <img src="img/bstahe1i.png" alt="FD Engine Gauge preview" width="410" height="502" loading="lazy" decoding="async">
+        <h3>FD Engine Gauge <span class="ver">049</span></h3>
+        
+        <div class="actions">
+        <button type="button" class="sync" data-file="FD-Engine-Gauge-049.clock2">⚡ Turbosync</button>
+        <a class="download" href="faces/FD-Engine-Gauge-049.clock2" download="FD-Engine-Gauge-049.clock2">Download file</a>
+        </div>
+      </article>
+      <article class="card" data-search="fd engine gauge 048">
+        <img src="img/bfyog8l3.png" alt="FD Engine Gauge preview" width="410" height="502" loading="lazy" decoding="async">
+        <h3>FD Engine Gauge <span class="ver">048</span></h3>
+        
+        <div class="actions">
+        <button type="button" class="sync" data-file="FD-Engine-Gauge-048.clock2">⚡ Turbosync</button>
+        <a class="download" href="faces/FD-Engine-Gauge-048.clock2" download="FD-Engine-Gauge-048.clock2">Download file</a>
+        </div>
+      </article>
+      <article class="card" data-search="fd engine gauge 047">
+        <img src="img/68wjb60o.png" alt="FD Engine Gauge preview" width="410" height="502" loading="lazy" decoding="async">
+        <h3>FD Engine Gauge <span class="ver">047</span></h3>
+        
+        <div class="actions">
+        <button type="button" class="sync" data-file="FD-Engine-Gauge-047.clock2">⚡ Turbosync</button>
+        <a class="download" href="faces/FD-Engine-Gauge-047.clock2" download="FD-Engine-Gauge-047.clock2">Download file</a>
+        </div>
+      </article>
+      <article class="card" data-search="fd engine gauge 046">
+        <img src="img/8s50q5do.png" alt="FD Engine Gauge preview" width="410" height="502" loading="lazy" decoding="async">
+        <h3>FD Engine Gauge <span class="ver">046</span></h3>
+        
+        <div class="actions">
+        <button type="button" class="sync" data-file="FD-Engine-Gauge-046.clock2">⚡ Turbosync</button>
+        <a class="download" href="faces/FD-Engine-Gauge-046.clock2" download="FD-Engine-Gauge-046.clock2">Download file</a>
+        </div>
+      </article>
+      <article class="card" data-search="fd engine gauge 045">
+        <img src="img/0arwkfd8.png" alt="FD Engine Gauge preview" width="410" height="502" loading="lazy" decoding="async">
+        <h3>FD Engine Gauge <span class="ver">045</span></h3>
+        
+        <div class="actions">
+        <button type="button" class="sync" data-file="FD-Engine-Gauge-045.clock2">⚡ Turbosync</button>
+        <a class="download" href="faces/FD-Engine-Gauge-045.clock2" download="FD-Engine-Gauge-045.clock2">Download file</a>
+        </div>
+      </article>
+      <article class="card" data-search="fd engine gauge 044">
+        <img src="img/y65zwxcu.png" alt="FD Engine Gauge preview" width="410" height="502" loading="lazy" decoding="async">
+        <h3>FD Engine Gauge <span class="ver">044</span></h3>
+        
+        <div class="actions">
+        <button type="button" class="sync" data-file="FD-Engine-Gauge-044.clock2">⚡ Turbosync</button>
+        <a class="download" href="faces/FD-Engine-Gauge-044.clock2" download="FD-Engine-Gauge-044.clock2">Download file</a>
+        </div>
+      </article>
+      <article class="card" data-search="fd engine gauge 043">
+        <img src="img/7gioe9ba.png" alt="FD Engine Gauge preview" width="410" height="502" loading="lazy" decoding="async">
+        <h3>FD Engine Gauge <span class="ver">043</span></h3>
+        
+        <div class="actions">
+        <button type="button" class="sync" data-file="FD-Engine-Gauge-043.clock2">⚡ Turbosync</button>
+        <a class="download" href="faces/FD-Engine-Gauge-043.clock2" download="FD-Engine-Gauge-043.clock2">Download file</a>
+        </div>
+      </article>
+      <article class="card" data-search="fd engine gauge 042">
+        <img src="img/apgxjcom.png" alt="FD Engine Gauge preview" width="410" height="502" loading="lazy" decoding="async">
+        <h3>FD Engine Gauge <span class="ver">042</span></h3>
+        
+        <div class="actions">
+        <button type="button" class="sync" data-file="FD-Engine-Gauge-042.clock2">⚡ Turbosync</button>
+        <a class="download" href="faces/FD-Engine-Gauge-042.clock2" download="FD-Engine-Gauge-042.clock2">Download file</a>
+        </div>
+      </article>
+      <article class="card" data-search="fd engine gauge 041">
+        <img src="img/sj2se8xy.png" alt="FD Engine Gauge preview" width="410" height="502" loading="lazy" decoding="async">
+        <h3>FD Engine Gauge <span class="ver">041</span></h3>
+        
+        <div class="actions">
+        <button type="button" class="sync" data-file="FD-Engine-Gauge-041.clock2">⚡ Turbosync</button>
+        <a class="download" href="faces/FD-Engine-Gauge-041.clock2" download="FD-Engine-Gauge-041.clock2">Download file</a>
+        </div>
+      </article>
+      <article class="card" data-search="fd engine gauge 040">
+        <img src="img/5zf5vn8h.png" alt="FD Engine Gauge preview" width="410" height="502" loading="lazy" decoding="async">
+        <h3>FD Engine Gauge <span class="ver">040</span></h3>
+        
+        <div class="actions">
+        <button type="button" class="sync" data-file="FD-Engine-Gauge-040.clock2">⚡ Turbosync</button>
+        <a class="download" href="faces/FD-Engine-Gauge-040.clock2" download="FD-Engine-Gauge-040.clock2">Download file</a>
+        </div>
+      </article>
+      <article class="card" data-search="fd engine gauge 039">
+        <img src="img/yyb14j4l.png" alt="FD Engine Gauge preview" width="410" height="502" loading="lazy" decoding="async">
+        <h3>FD Engine Gauge <span class="ver">039</span></h3>
+        
+        <div class="actions">
+        <button type="button" class="sync" data-file="FD-Engine-Gauge-039.clock2">⚡ Turbosync</button>
+        <a class="download" href="faces/FD-Engine-Gauge-039.clock2" download="FD-Engine-Gauge-039.clock2">Download file</a>
+        </div>
+      </article>
+      <article class="card" data-search="fd engine gauge 038">
+        <img src="img/rm4sypru.png" alt="FD Engine Gauge preview" width="410" height="502" loading="lazy" decoding="async">
+        <h3>FD Engine Gauge <span class="ver">038</span></h3>
+        
+        <div class="actions">
+        <button type="button" class="sync" data-file="FD-Engine-Gauge-038.clock2">⚡ Turbosync</button>
+        <a class="download" href="faces/FD-Engine-Gauge-038.clock2" download="FD-Engine-Gauge-038.clock2">Download file</a>
+        </div>
+      </article>
+      <article class="card" data-search="fd engine gauge 037">
+        <img src="img/hac2x27q.png" alt="FD Engine Gauge preview" width="410" height="502" loading="lazy" decoding="async">
+        <h3>FD Engine Gauge <span class="ver">037</span></h3>
+        
+        <div class="actions">
+        <button type="button" class="sync" data-file="FD-Engine-Gauge-037.clock2">⚡ Turbosync</button>
+        <a class="download" href="faces/FD-Engine-Gauge-037.clock2" download="FD-Engine-Gauge-037.clock2">Download file</a>
+        </div>
+      </article>
+      <article class="card" data-search="fd engine gauge 036">
+        <img src="img/84spiuh3.png" alt="FD Engine Gauge preview" width="410" height="502" loading="lazy" decoding="async">
+        <h3>FD Engine Gauge <span class="ver">036</span></h3>
+        
+        <div class="actions">
+        <button type="button" class="sync" data-file="FD-Engine-Gauge-036.clock2">⚡ Turbosync</button>
+        <a class="download" href="faces/FD-Engine-Gauge-036.clock2" download="FD-Engine-Gauge-036.clock2">Download file</a>
+        </div>
+      </article>
+      <article class="card" data-search="fd engine gauge 035">
+        <img src="img/vdaotlsw.png" alt="FD Engine Gauge preview" width="410" height="502" loading="lazy" decoding="async">
+        <h3>FD Engine Gauge <span class="ver">035</span></h3>
+        
+        <div class="actions">
+        <button type="button" class="sync" data-file="FD-Engine-Gauge-035.clock2">⚡ Turbosync</button>
+        <a class="download" href="faces/FD-Engine-Gauge-035.clock2" download="FD-Engine-Gauge-035.clock2">Download file</a>
+        </div>
+      </article>
+      <article class="card" data-search="fd engine gauge 034">
+        <img src="img/m40s2i5m.png" alt="FD Engine Gauge preview" width="410" height="502" loading="lazy" decoding="async">
+        <h3>FD Engine Gauge <span class="ver">034</span></h3>
+        
+        <div class="actions">
+        <button type="button" class="sync" data-file="FD-Engine-Gauge-034.clock2">⚡ Turbosync</button>
+        <a class="download" href="faces/FD-Engine-Gauge-034.clock2" download="FD-Engine-Gauge-034.clock2">Download file</a>
+        </div>
+      </article>
+      <article class="card" data-search="fd engine gauge 033">
+        <img src="img/88a3noy8.png" alt="FD Engine Gauge preview" width="410" height="502" loading="lazy" decoding="async">
+        <h3>FD Engine Gauge <span class="ver">033</span></h3>
+        
+        <div class="actions">
+        <button type="button" class="sync" data-file="FD-Engine-Gauge-033.clock2">⚡ Turbosync</button>
+        <a class="download" href="faces/FD-Engine-Gauge-033.clock2" download="FD-Engine-Gauge-033.clock2">Download file</a>
+        </div>
+      </article>
+      <article class="card" data-search="fd engine gauge 032">
+        <img src="img/lt4amq5b.png" alt="FD Engine Gauge preview" width="410" height="502" loading="lazy" decoding="async">
+        <h3>FD Engine Gauge <span class="ver">032</span></h3>
+        
+        <div class="actions">
+        <button type="button" class="sync" data-file="FD-Engine-Gauge-032.clock2">⚡ Turbosync</button>
+        <a class="download" href="faces/FD-Engine-Gauge-032.clock2" download="FD-Engine-Gauge-032.clock2">Download file</a>
+        </div>
+      </article>
+      <article class="card" data-search="fd engine gauge 030">
+        <img src="img/svoen3pj.png" alt="FD Engine Gauge preview" width="410" height="502" loading="lazy" decoding="async">
+        <h3>FD Engine Gauge <span class="ver">030</span></h3>
+        
+        <div class="actions">
+        <button type="button" class="sync" data-file="FD-Engine-Gauge-030.clock2">⚡ Turbosync</button>
+        <a class="download" href="faces/FD-Engine-Gauge-030.clock2" download="FD-Engine-Gauge-030.clock2">Download file</a>
+        </div>
+      </article>
+      <article class="card" data-search="fd engine gauge 029">
+        <img src="img/k72kw8xv.png" alt="FD Engine Gauge preview" width="410" height="502" loading="lazy" decoding="async">
+        <h3>FD Engine Gauge <span class="ver">029</span></h3>
+        
+        <div class="actions">
+        <button type="button" class="sync" data-file="FD-Engine-Gauge-029.clock2">⚡ Turbosync</button>
+        <a class="download" href="faces/FD-Engine-Gauge-029.clock2" download="FD-Engine-Gauge-029.clock2">Download file</a>
+        </div>
+      </article>
+      <article class="card" data-search="fd engine gauge 028">
+        <img src="img/92t0e8k6.png" alt="FD Engine Gauge preview" width="410" height="502" loading="lazy" decoding="async">
+        <h3>FD Engine Gauge <span class="ver">028</span></h3>
+        
+        <div class="actions">
+        <button type="button" class="sync" data-file="FD-Engine-Gauge-028.clock2">⚡ Turbosync</button>
+        <a class="download" href="faces/FD-Engine-Gauge-028.clock2" download="FD-Engine-Gauge-028.clock2">Download file</a>
+        </div>
+      </article>
+      <article class="card" data-search="cha-55 steel 002">
+        <img src="img/2fosj5w9.png" alt="CHA-55 Steel preview" width="796" height="968" loading="lazy" decoding="async">
+        <h3>CHA-55 Steel <span class="ver">002</span></h3>
+        
+        <div class="actions">
+        <button type="button" class="sync" data-file="CHA-55-Steel-002.clock2">⚡ Turbosync</button>
+        <a class="download" href="faces/CHA-55-Steel-002.clock2" download="CHA-55-Steel-002.clock2">Download file</a>
+        <a class="buy" href="https://robfran.gumroad.com/l/ufhhhq">Buy on Gumroad</a>
+        </div>
+      </article>
+      <article class="card" data-search="cha-56 tonneau 002">
+        <img src="img/795koppo.png" alt="CHA-56 Tonneau preview" width="796" height="968" loading="lazy" decoding="async">
+        <h3>CHA-56 Tonneau <span class="ver">002</span></h3>
+        
+        <div class="actions">
+        <button type="button" class="sync" data-file="CHA-56-Tonneau-002.clock2">⚡ Turbosync</button>
+        <a class="download" href="faces/CHA-56-Tonneau-002.clock2" download="CHA-56-Tonneau-002.clock2">Download file</a>
+        <a class="buy" href="https://robfran.gumroad.com/l/qtnibw">Buy on Gumroad</a>
+        </div>
+      </article>
+      <article class="card" data-search="cha-57 green diver 002">
+        <img src="img/bvqnsxfi.png" alt="CHA-57 Green Diver preview" width="796" height="968" loading="lazy" decoding="async">
+        <h3>CHA-57 Green Diver <span class="ver">002</span></h3>
+        
+        <div class="actions">
+        <button type="button" class="sync" data-file="CHA-57-Green-Diver-002.clock2">⚡ Turbosync</button>
+        <a class="download" href="faces/CHA-57-Green-Diver-002.clock2" download="CHA-57-Green-Diver-002.clock2">Download file</a>
+        <a class="buy" href="https://robfran.gumroad.com/l/nfgge">Buy on Gumroad</a>
+        </div>
+      </article>
+      <article class="card" data-search="cha-58 rugged 002">
+        <img src="img/vruonxok.png" alt="CHA-58 Rugged preview" width="796" height="968" loading="lazy" decoding="async">
+        <h3>CHA-58 Rugged <span class="ver">002</span></h3>
+        
+        <div class="actions">
+        <button type="button" class="sync" data-file="CHA-58-Rugged-002.clock2">⚡ Turbosync</button>
+        <a class="download" href="faces/CHA-58-Rugged-002.clock2" download="CHA-58-Rugged-002.clock2">Download file</a>
+        <a class="buy" href="https://robfran.gumroad.com/l/oefsv">Buy on Gumroad</a>
+        </div>
+      </article>
+      </div>
+    </section>
+    <section class="group" id="signature">
+        <h2>Signature</h2>
+        <p class="note">Studio faces. GMT-AOG is free to try.</p>
+      <div class="grid">
+      <article class="card" data-search="gmt-aog 175">
+        <img src="img/u39998mw.jpg" alt="GMT-AOG preview" width="1080" height="1350" loading="lazy" decoding="async">
+        <h3>GMT-AOG <span class="ver">175</span></h3>
+        <p class="free">Free</p>
+        <div class="actions">
+        <button type="button" class="sync" data-file="GMT-AOG-175.clock2">⚡ Turbosync</button>
+        <a class="download" href="faces/GMT-AOG-175.clock2" download="GMT-AOG-175.clock2">Download file</a>
+        <a class="buy" href="https://robfran.gumroad.com/l/zmaoi">Buy on Gumroad</a>
+        </div>
+      </article>
+      <article class="card" data-search="aog-gmt family 011">
+        <img src="img/psi5ak2m.jpg" alt="AOG-GMT Family preview" width="1080" height="1350" loading="lazy" decoding="async">
+        <h3>AOG-GMT Family <span class="ver">011</span></h3>
+        <p class="free">Free</p>
+        <div class="actions">
+        <button type="button" class="sync" data-file="AOG-GMT-Family-011.clock2">⚡ Turbosync</button>
+        <a class="download" href="faces/AOG-GMT-Family-011.clock2" download="AOG-GMT-Family-011.clock2">Download file</a>
+        <a class="buy" href="https://robfran.gumroad.com/l/zmaoi">Buy on Gumroad</a>
+        </div>
+      </article>
+      <article class="card" data-search="aog-home 135">
+        <img src="img/4zi3ews1.jpg" alt="AOG-Home preview" width="1080" height="1350" loading="lazy" decoding="async">
+        <h3>AOG-Home <span class="ver">135</span></h3>
+        
+        <div class="actions">
+        <button type="button" class="sync" data-file="AOG-Home-135.clock2">⚡ Turbosync</button>
+        <a class="download" href="faces/AOG-Home-135.clock2" download="AOG-Home-135.clock2">Download file</a>
+        <a class="buy" href="https://robfran.gumroad.com/l/tiide">Buy on Gumroad</a>
+        </div>
+      </article>
+      <article class="card" data-search="aog-simple 018">
+        <img src="img/jxpbk706.jpg" alt="AOG-Simple preview" width="1080" height="1350" loading="lazy" decoding="async">
+        <h3>AOG-Simple <span class="ver">018</span></h3>
+        
+        <div class="actions">
+        <button type="button" class="sync" data-file="AOG-Simple-018.clock2">⚡ Turbosync</button>
+        <a class="download" href="faces/AOG-Simple-018.clock2" download="AOG-Simple-018.clock2">Download file</a>
+        <a class="buy" href="https://robfran.gumroad.com/l/lomaok">Buy on Gumroad</a>
+        </div>
+      </article>
+      <article class="card" data-search="aog-calendar 013">
+        <img src="img/qhckx1pm.jpg" alt="AOG-Calendar preview" width="1080" height="1350" loading="lazy" decoding="async">
+        <h3>AOG-Calendar <span class="ver">013</span></h3>
+        
+        <div class="actions">
+        <button type="button" class="sync" data-file="AOG-Calendar-013.clock2">⚡ Turbosync</button>
+        <a class="download" href="faces/AOG-Calendar-013.clock2" download="AOG-Calendar-013.clock2">Download file</a>
+        <a class="buy" href="https://robfran.gumroad.com/l/upmlzq">Buy on Gumroad</a>
+        </div>
+      </article>
+      <article class="card" data-search="aog collection bundle">
+        <img src="img/zh7zjiyy.jpg" alt="AOG Collection preview" width="1592" height="2957" loading="lazy" decoding="async">
+        <h3>AOG Collection</h3>
+        
+        <div class="actions">
+        <a class="buy buy-only" href="https://robfran.gumroad.com/l/wdbpvr">Buy on Gumroad</a>
+        </div>
+      </article>
+      <article class="card" data-search="aog-speed family 011">
+        <img src="img/sui1uw2z.jpg" alt="AOG-Speed Family preview" width="1080" height="1350" loading="lazy" decoding="async">
+        <h3>AOG-Speed Family <span class="ver">011</span></h3>
+        
+        <div class="actions">
+        <button type="button" class="sync" data-file="AOG-Speed-Family-011.clock2">⚡ Turbosync</button>
+        <a class="download" href="faces/AOG-Speed-Family-011.clock2" download="AOG-Speed-Family-011.clock2">Download file</a>
+        <a class="buy" href="https://robfran.gumroad.com/l/emdtkr">Buy on Gumroad</a>
+        </div>
+      </article>
+      <article class="card" data-search="ap2j 013">
+        <img src="img/kgd6t31e.jpg" alt="AP2J preview" width="1080" height="1350" loading="lazy" decoding="async">
+        <h3>AP2J <span class="ver">013</span></h3>
+        
+        <div class="actions">
+        <button type="button" class="sync" data-file="AP2J-013.clock2">⚡ Turbosync</button>
+        <a class="download" href="faces/AP2J-013.clock2" download="AP2J-013.clock2">Download file</a>
+        <a class="buy" href="https://robfran.gumroad.com/l/eidytz">Buy on Gumroad</a>
+        </div>
+      </article>
+      <article class="card" data-search="aog pilot 006">
+        <img src="img/6op7ey2w.jpg" alt="AOG Pilot preview" width="1080" height="1350" loading="lazy" decoding="async">
+        <h3>AOG Pilot <span class="ver">006</span></h3>
+        
+        <div class="actions">
+        <button type="button" class="sync" data-file="Francisco-Pilot-006.clock2">⚡ Turbosync</button>
+        <a class="download" href="faces/Francisco-Pilot-006.clock2" download="Francisco-Pilot-006.clock2">Download file</a>
+        <a class="buy" href="https://robfran.gumroad.com/l/rlrgim">Buy on Gumroad</a>
+        </div>
+      </article>
+      <article class="card" data-search="aog ana-digi 018">
+        <img src="img/jxrnuewk.jpg" alt="AOG Ana-Digi preview" width="1080" height="1350" loading="lazy" decoding="async">
+        <h3>AOG Ana-Digi <span class="ver">018</span></h3>
+        
+        <div class="actions">
+        <button type="button" class="sync" data-file="Francisco-GShock-018.clock2">⚡ Turbosync</button>
+        <a class="download" href="faces/Francisco-GShock-018.clock2" download="Francisco-GShock-018.clock2">Download file</a>
+        <a class="buy" href="https://robfran.gumroad.com/l/fxcbd">Buy on Gumroad</a>
+        </div>
+      </article>
+      <article class="card" data-search="schoolhouse 003">
+        <img src="img/ebr8lml0.jpg" alt="Schoolhouse preview" width="1080" height="1350" loading="lazy" decoding="async">
+        <h3>Schoolhouse <span class="ver">003</span></h3>
+        
+        <div class="actions">
+        <button type="button" class="sync" data-file="Schoolhouse-003.clock2">⚡ Turbosync</button>
+        <a class="download" href="faces/Schoolhouse-003.clock2" download="Schoolhouse-003.clock2">Download file</a>
+        <a class="buy" href="https://robfran.gumroad.com/l/jvojqt">Buy on Gumroad</a>
+        </div>
+      </article>
+      <article class="card" data-search="fd station 003">
+        <img src="img/5lmxcf42.png" alt="FD Station preview" width="796" height="968" loading="lazy" decoding="async">
+        <h3>FD Station <span class="ver">003</span></h3>
+        
+        <div class="actions">
+        <button type="button" class="sync" data-file="FD-Station-003.clock2">⚡ Turbosync</button>
+        <a class="download" href="faces/FD-Station-003.clock2" download="FD-Station-003.clock2">Download file</a>
+        <a class="buy" href="https://robfran.gumroad.com/l/vwjdel">Buy on Gumroad</a>
+        </div>
+      </article>
+      <article class="card" data-search="aog-chrono family 011">
+        <img src="img/p1wrt0qy.jpg" alt="AOG-Chrono Family preview" width="1080" height="1350" loading="lazy" decoding="async">
+        <h3>AOG-Chrono Family <span class="ver">011</span></h3>
+        
+        <div class="actions">
+        <button type="button" class="sync" data-file="AOG-Chrono-Family-011.clock2">⚡ Turbosync</button>
+        <a class="download" href="faces/AOG-Chrono-Family-011.clock2" download="AOG-Chrono-Family-011.clock2">Download file</a>
+        </div>
+      </article>
+      <article class="card" data-search="aog-classic family 011">
+        <img src="img/qray2w8v.jpg" alt="AOG-Classic Family preview" width="1080" height="1350" loading="lazy" decoding="async">
+        <h3>AOG-Classic Family <span class="ver">011</span></h3>
+        
+        <div class="actions">
+        <button type="button" class="sync" data-file="AOG-Classic-Family-011.clock2">⚡ Turbosync</button>
+        <a class="download" href="faces/AOG-Classic-Family-011.clock2" download="AOG-Classic-Family-011.clock2">Download file</a>
+        </div>
+      </article>
+      </div>
+    </section>
+    <section class="group" id="tactical">
+        <h2>Tactical</h2>
+        <p class="note">High-contrast faces.</p>
+      <div class="grid">
+      <article class="card" data-search="aog-tactical 068">
+        <img src="img/vcfyw2pe.jpg" alt="AOG-Tactical preview" width="1080" height="1350" loading="lazy" decoding="async">
+        <h3>AOG-Tactical <span class="ver">068</span></h3>
+        
+        <div class="actions">
+        <button type="button" class="sync" data-file="AOG-Tactical-068.clock2">⚡ Turbosync</button>
+        <a class="download" href="faces/AOG-Tactical-068.clock2" download="AOG-Tactical-068.clock2">Download file</a>
+        <a class="buy" href="https://robfran.gumroad.com/l/pjblph">Buy on Gumroad</a>
+        </div>
+      </article>
+      <article class="card" data-search="aog-home tactical 012">
+        <img src="img/46fod1x0.jpg" alt="AOG-Home Tactical preview" width="1592" height="968" loading="lazy" decoding="async">
+        <h3>AOG-Home Tactical <span class="ver">012</span></h3>
+        
+        <div class="actions">
+        <button type="button" class="sync" data-file="AOG-Home-Tactical-012.clock2">⚡ Turbosync</button>
+        <a class="download" href="faces/AOG-Home-Tactical-012.clock2" download="AOG-Home-Tactical-012.clock2">Download file</a>
+        <a class="buy" href="https://robfran.gumroad.com/l/wnmhqb">Buy on Gumroad</a>
+        </div>
+      </article>
+      <article class="card" data-search="aog-calendar tactical 011">
+        <img src="img/0qkqmwfb.jpg" alt="AOG-Calendar Tactical preview" width="1592" height="968" loading="lazy" decoding="async">
+        <h3>AOG-Calendar Tactical <span class="ver">011</span></h3>
+        
+        <div class="actions">
+        <button type="button" class="sync" data-file="AOG-Calendar-Tactical-011.clock2">⚡ Turbosync</button>
+        <a class="download" href="faces/AOG-Calendar-Tactical-011.clock2" download="AOG-Calendar-Tactical-011.clock2">Download file</a>
+        <a class="buy" href="https://robfran.gumroad.com/l/ywgznt">Buy on Gumroad</a>
+        </div>
+      </article>
+      <article class="card" data-search="gmt-aog tactical 014">
+        <img src="img/g7u8jnd9.jpg" alt="GMT-AOG Tactical preview" width="1592" height="968" loading="lazy" decoding="async">
+        <h3>GMT-AOG Tactical <span class="ver">014</span></h3>
+        
+        <div class="actions">
+        <button type="button" class="sync" data-file="GMT-AOG-Tactical-014.clock2">⚡ Turbosync</button>
+        <a class="download" href="faces/GMT-AOG-Tactical-014.clock2" download="GMT-AOG-Tactical-014.clock2">Download file</a>
+        <a class="buy" href="https://robfran.gumroad.com/l/pahts">Buy on Gumroad</a>
+        </div>
+      </article>
+      <article class="card" data-search="aog classic tactical 011">
+        <img src="img/h387x2g6.jpg" alt="AOG Classic Tactical preview" width="1592" height="968" loading="lazy" decoding="async">
+        <h3>AOG Classic Tactical <span class="ver">011</span></h3>
+        
+        <div class="actions">
+        <button type="button" class="sync" data-file="AOG-Tactical-011.clock2">⚡ Turbosync</button>
+        <a class="download" href="faces/AOG-Tactical-011.clock2" download="AOG-Tactical-011.clock2">Download file</a>
+        <a class="buy" href="https://robfran.gumroad.com/l/ljkitm">Buy on Gumroad</a>
+        </div>
+      </article>
+      <article class="card" data-search="aog chrono tactical 013">
+        <img src="img/iphmqn32.jpg" alt="AOG Chrono Tactical preview" width="1592" height="968" loading="lazy" decoding="async">
+        <h3>AOG Chrono Tactical <span class="ver">013</span></h3>
+        
+        <div class="actions">
+        <button type="button" class="sync" data-file="AOG-Chrono-Tactical-013.clock2">⚡ Turbosync</button>
+        <a class="download" href="faces/AOG-Chrono-Tactical-013.clock2" download="AOG-Chrono-Tactical-013.clock2">Download file</a>
+        <a class="buy" href="https://robfran.gumroad.com/l/aqdasm">Buy on Gumroad</a>
+        </div>
+      </article>
+      <article class="card" data-search="aog speed tactical 011">
+        <img src="img/mw7qrnbs.jpg" alt="AOG Speed Tactical preview" width="1592" height="968" loading="lazy" decoding="async">
+        <h3>AOG Speed Tactical <span class="ver">011</span></h3>
+        
+        <div class="actions">
+        <button type="button" class="sync" data-file="AOG-Speed-Tactical-011.clock2">⚡ Turbosync</button>
+        <a class="download" href="faces/AOG-Speed-Tactical-011.clock2" download="AOG-Speed-Tactical-011.clock2">Download file</a>
+        <a class="buy" href="https://robfran.gumroad.com/l/cjilhm">Buy on Gumroad</a>
+        </div>
+      </article>
+      <article class="card" data-search="3 cubed tactical 011">
+        <img src="img/mpa1dy70.jpg" alt="3 Cubed Tactical preview" width="1592" height="968" loading="lazy" decoding="async">
+        <h3>3 Cubed Tactical <span class="ver">011</span></h3>
+        
+        <div class="actions">
+        <button type="button" class="sync" data-file="3-Cubed-Tactical-011.clock2">⚡ Turbosync</button>
+        <a class="download" href="faces/3-Cubed-Tactical-011.clock2" download="3-Cubed-Tactical-011.clock2">Download file</a>
+        <a class="buy" href="https://robfran.gumroad.com/l/kppugu">Buy on Gumroad</a>
+        </div>
+      </article>
+      <article class="card" data-search="lunar chrono tactical 012">
+        <img src="img/nw40ew14.jpg" alt="Lunar Chrono Tactical preview" width="1592" height="968" loading="lazy" decoding="async">
+        <h3>Lunar Chrono Tactical <span class="ver">012</span></h3>
+        
+        <div class="actions">
+        <button type="button" class="sync" data-file="Lunar-Chrono-Tactical-012.clock2">⚡ Turbosync</button>
+        <a class="download" href="faces/Lunar-Chrono-Tactical-012.clock2" download="Lunar-Chrono-Tactical-012.clock2">Download file</a>
+        <a class="buy" href="https://robfran.gumroad.com/l/mbxqi">Buy on Gumroad</a>
+        </div>
+      </article>
+      <article class="card" data-search="rooted chrono tactical 011">
+        <img src="img/wlfd5pdb.jpg" alt="Rooted Chrono Tactical preview" width="1592" height="968" loading="lazy" decoding="async">
+        <h3>Rooted Chrono Tactical <span class="ver">011</span></h3>
+        
+        <div class="actions">
+        <button type="button" class="sync" data-file="Rooted-Chrono-Tactical-011.clock2">⚡ Turbosync</button>
+        <a class="download" href="faces/Rooted-Chrono-Tactical-011.clock2" download="Rooted-Chrono-Tactical-011.clock2">Download file</a>
+        <a class="buy" href="https://robfran.gumroad.com/l/bfupyx">Buy on Gumroad</a>
+        </div>
+      </article>
+      <article class="card" data-search="rooted 30.4 tactical 010">
+        <img src="img/zncz0vv8.jpg" alt="Rooted 30.4 Tactical preview" width="1592" height="968" loading="lazy" decoding="async">
+        <h3>Rooted 30.4 Tactical <span class="ver">010</span></h3>
+        
+        <div class="actions">
+        <button type="button" class="sync" data-file="Rooted-30.4-Tactical-010.clock2">⚡ Turbosync</button>
+        <a class="download" href="faces/Rooted-30.4-Tactical-010.clock2" download="Rooted-30.4-Tactical-010.clock2">Download file</a>
+        <a class="buy" href="https://robfran.gumroad.com/l/coesxj">Buy on Gumroad</a>
+        </div>
+      </article>
+      </div>
+    </section>
+    <section class="group" id="iconic">
+        <h2>Iconic</h2>
+      <div class="grid">
+      <article class="card" data-search="fd diver 004">
+        <img src="img/jfymqvwz.jpg" alt="FD Diver preview" width="1592" height="968" loading="lazy" decoding="async">
+        <h3>FD Diver <span class="ver">004</span></h3>
+        
+        <div class="actions">
+        <button type="button" class="sync" data-file="FD-Diver-004.clock2">⚡ Turbosync</button>
+        <a class="download" href="faces/FD-Diver-004.clock2" download="FD-Diver-004.clock2">Download file</a>
+        <a class="buy" href="https://robfran.gumroad.com/l/vncoq">Buy on Gumroad</a>
+        </div>
+      </article>
+      <article class="card" data-search="fd gmt red blue 004">
+        <img src="img/j94o0jlp.jpg" alt="FD GMT Red Blue preview" width="1592" height="968" loading="lazy" decoding="async">
+        <h3>FD GMT Red Blue <span class="ver">004</span></h3>
+        
+        <div class="actions">
+        <button type="button" class="sync" data-file="FD-GMT-Red-Blue-004.clock2">⚡ Turbosync</button>
+        <a class="download" href="faces/FD-GMT-Red-Blue-004.clock2" download="FD-GMT-Red-Blue-004.clock2">Download file</a>
+        <a class="buy" href="https://robfran.gumroad.com/l/avtuuv">Buy on Gumroad</a>
+        </div>
+      </article>
+      <article class="card" data-search="fd classic diver 004">
+        <img src="img/hop0n3se.jpg" alt="FD Classic Diver preview" width="1592" height="968" loading="lazy" decoding="async">
+        <h3>FD Classic Diver <span class="ver">004</span></h3>
+        
+        <div class="actions">
+        <button type="button" class="sync" data-file="FD-Classic-Diver-004.clock2">⚡ Turbosync</button>
+        <a class="download" href="faces/FD-Classic-Diver-004.clock2" download="FD-Classic-Diver-004.clock2">Download file</a>
+        <a class="buy" href="https://robfran.gumroad.com/l/xfcks">Buy on Gumroad</a>
+        </div>
+      </article>
+      <article class="card" data-search="fd wave diver 004">
+        <img src="img/0y7zv01e.jpg" alt="FD Wave Diver preview" width="1592" height="968" loading="lazy" decoding="async">
+        <h3>FD Wave Diver <span class="ver">004</span></h3>
+        
+        <div class="actions">
+        <button type="button" class="sync" data-file="FD-Wave-Diver-004.clock2">⚡ Turbosync</button>
+        <a class="download" href="faces/FD-Wave-Diver-004.clock2" download="FD-Wave-Diver-004.clock2">Download file</a>
+        <a class="buy" href="https://robfran.gumroad.com/l/tfhnux">Buy on Gumroad</a>
+        </div>
+      </article>
+      <article class="card" data-search="fd lunar chrono 004">
+        <img src="img/bsk1dsxw.jpg" alt="FD Lunar Chrono preview" width="1592" height="968" loading="lazy" decoding="async">
+        <h3>FD Lunar Chrono <span class="ver">004</span></h3>
+        
+        <div class="actions">
+        <button type="button" class="sync" data-file="FD-Lunar-Chrono-004.clock2">⚡ Turbosync</button>
+        <a class="download" href="faces/FD-Lunar-Chrono-004.clock2" download="FD-Lunar-Chrono-004.clock2">Download file</a>
+        <a class="buy" href="https://robfran.gumroad.com/l/jkkpmm">Buy on Gumroad</a>
+        </div>
+      </article>
+      <article class="card" data-search="fd racing chrono 004">
+        <img src="img/bqyt3go0.jpg" alt="FD Racing Chrono preview" width="1592" height="968" loading="lazy" decoding="async">
+        <h3>FD Racing Chrono <span class="ver">004</span></h3>
+        
+        <div class="actions">
+        <button type="button" class="sync" data-file="FD-Racing-Chrono-004.clock2">⚡ Turbosync</button>
+        <a class="download" href="faces/FD-Racing-Chrono-004.clock2" download="FD-Racing-Chrono-004.clock2">Download file</a>
+        <a class="buy" href="https://robfran.gumroad.com/l/ipudzy">Buy on Gumroad</a>
+        </div>
+      </article>
+      <article class="card" data-search="fd navigator chrono 004">
+        <img src="img/2wxaum39.jpg" alt="FD Navigator Chrono preview" width="1592" height="968" loading="lazy" decoding="async">
+        <h3>FD Navigator Chrono <span class="ver">004</span></h3>
+        
+        <div class="actions">
+        <button type="button" class="sync" data-file="FD-Navigator-Chrono-004.clock2">⚡ Turbosync</button>
+        <a class="download" href="faces/FD-Navigator-Chrono-004.clock2" download="FD-Navigator-Chrono-004.clock2">Download file</a>
+        <a class="buy" href="https://robfran.gumroad.com/l/yafyv">Buy on Gumroad</a>
+        </div>
+      </article>
+      <article class="card" data-search="fd big pilot 004">
+        <img src="img/lc0i7c6w.jpg" alt="FD Big Pilot preview" width="1592" height="968" loading="lazy" decoding="async">
+        <h3>FD Big Pilot <span class="ver">004</span></h3>
+        
+        <div class="actions">
+        <button type="button" class="sync" data-file="FD-Big-Pilot-004.clock2">⚡ Turbosync</button>
+        <a class="download" href="faces/FD-Big-Pilot-004.clock2" download="FD-Big-Pilot-004.clock2">Download file</a>
+        <a class="buy" href="https://robfran.gumroad.com/l/jucje">Buy on Gumroad</a>
+        </div>
+      </article>
+      <article class="card" data-search="fd cockpit square 004">
+        <img src="img/ss0b9vh1.jpg" alt="FD Cockpit Square preview" width="1592" height="968" loading="lazy" decoding="async">
+        <h3>FD Cockpit Square <span class="ver">004</span></h3>
+        
+        <div class="actions">
+        <button type="button" class="sync" data-file="FD-Cockpit-Square-004.clock2">⚡ Turbosync</button>
+        <a class="download" href="faces/FD-Cockpit-Square-004.clock2" download="FD-Cockpit-Square-004.clock2">Download file</a>
+        <a class="buy" href="https://robfran.gumroad.com/l/mzedml">Buy on Gumroad</a>
+        </div>
+      </article>
+      <article class="card" data-search="fd date classic 004">
+        <img src="img/8fc1p6n0.jpg" alt="FD Date Classic preview" width="1592" height="968" loading="lazy" decoding="async">
+        <h3>FD Date Classic <span class="ver">004</span></h3>
+        
+        <div class="actions">
+        <button type="button" class="sync" data-file="FD-Date-Classic-004.clock2">⚡ Turbosync</button>
+        <a class="download" href="faces/FD-Date-Classic-004.clock2" download="FD-Date-Classic-004.clock2">Download file</a>
+        <a class="buy" href="https://robfran.gumroad.com/l/njobc">Buy on Gumroad</a>
+        </div>
+      </article>
+      <article class="card" data-search="fd octagon 004">
+        <img src="img/eh5qz2vp.jpg" alt="FD Octagon preview" width="1592" height="968" loading="lazy" decoding="async">
+        <h3>FD Octagon <span class="ver">004</span></h3>
+        
+        <div class="actions">
+        <button type="button" class="sync" data-file="FD-Octagon-004.clock2">⚡ Turbosync</button>
+        <a class="download" href="faces/FD-Octagon-004.clock2" download="FD-Octagon-004.clock2">Download file</a>
+        <a class="buy" href="https://robfran.gumroad.com/l/jvjudh">Buy on Gumroad</a>
+        </div>
+      </article>
+      <article class="card" data-search="fd porthole 004">
+        <img src="img/15q1roym.jpg" alt="FD Porthole preview" width="1592" height="968" loading="lazy" decoding="async">
+        <h3>FD Porthole <span class="ver">004</span></h3>
+        
+        <div class="actions">
+        <button type="button" class="sync" data-file="FD-Porthole-004.clock2">⚡ Turbosync</button>
+        <a class="download" href="faces/FD-Porthole-004.clock2" download="FD-Porthole-004.clock2">Download file</a>
+        <a class="buy" href="https://robfran.gumroad.com/l/atymin">Buy on Gumroad</a>
+        </div>
+      </article>
+      <article class="card" data-search="fd rectangle 004">
+        <img src="img/l2ospnl1.jpg" alt="FD Rectangle preview" width="1592" height="968" loading="lazy" decoding="async">
+        <h3>FD Rectangle <span class="ver">004</span></h3>
+        
+        <div class="actions">
+        <button type="button" class="sync" data-file="FD-Rectangle-004.clock2">⚡ Turbosync</button>
+        <a class="download" href="faces/FD-Rectangle-004.clock2" download="FD-Rectangle-004.clock2">Download file</a>
+        <a class="buy" href="https://robfran.gumroad.com/l/pnxmw">Buy on Gumroad</a>
+        </div>
+      </article>
+      </div>
+    </section>
+    <section class="group" id="hybrid">
+        <h2>Hybrid</h2>
+        <p class="note">Mixes of the Iconic designs.</p>
+      <div class="grid">
+      <article class="card" data-search="fd hybrid pilot diver 003">
+        <img src="img/utfxk4ib.jpg" alt="FD Hybrid Pilot Diver preview" width="1592" height="968" loading="lazy" decoding="async">
+        <h3>FD Hybrid Pilot Diver <span class="ver">003</span></h3>
+        
+        <div class="actions">
+        <button type="button" class="sync" data-file="FD-Hybrid-Pilot-Diver-003.clock2">⚡ Turbosync</button>
+        <a class="download" href="faces/FD-Hybrid-Pilot-Diver-003.clock2" download="FD-Hybrid-Pilot-Diver-003.clock2">Download file</a>
+        </div>
+      </article>
+      <article class="card" data-search="fd hybrid lunar racing 003">
+        <img src="img/nrtkr1qo.jpg" alt="FD Hybrid Lunar Racing preview" width="1592" height="968" loading="lazy" decoding="async">
+        <h3>FD Hybrid Lunar Racing <span class="ver">003</span></h3>
+        
+        <div class="actions">
+        <button type="button" class="sync" data-file="FD-Hybrid-Lunar-Racing-003.clock2">⚡ Turbosync</button>
+        <a class="download" href="faces/FD-Hybrid-Lunar-Racing-003.clock2" download="FD-Hybrid-Lunar-Racing-003.clock2">Download file</a>
+        </div>
+      </article>
+      <article class="card" data-search="fd hybrid porthole gmt 003">
+        <img src="img/x10ns1s8.jpg" alt="FD Hybrid Porthole GMT preview" width="1592" height="968" loading="lazy" decoding="async">
+        <h3>FD Hybrid Porthole GMT <span class="ver">003</span></h3>
+        
+        <div class="actions">
+        <button type="button" class="sync" data-file="FD-Hybrid-Porthole-GMT-003.clock2">⚡ Turbosync</button>
+        <a class="download" href="faces/FD-Hybrid-Porthole-GMT-003.clock2" download="FD-Hybrid-Porthole-GMT-003.clock2">Download file</a>
+        </div>
+      </article>
+      </div>
+    </section>
+    <section class="group" id="widgets">
+        <h2>Widgets</h2>
+        <p class="note">Home-screen widgets.</p>
+      <div class="grid">
+      <article class="card" data-search="aog-home widget 002">
+        <img src="img/0faxk660.png" alt="AOG-Home Widget preview" width="796" height="968" loading="lazy" decoding="async">
+        <h3>AOG-Home Widget <span class="ver">002</span></h3>
+        
+        <div class="actions">
+        <button type="button" class="sync" data-file="AOG-Home-Widget-002.clock2">⚡ Turbosync</button>
+        <a class="download" href="faces/AOG-Home-Widget-002.clock2" download="AOG-Home-Widget-002.clock2">Download file</a>
+        </div>
+      </article>
+      <article class="card" data-search="aog-tactical widget 009">
+        <img src="img/ecb8j0s7.jpg" alt="AOG-Tactical Widget preview" width="1080" height="1350" loading="lazy" decoding="async">
+        <h3>AOG-Tactical Widget <span class="ver">009</span></h3>
+        
+        <div class="actions">
+        <button type="button" class="sync" data-file="AOG-Tactical-Widget-009.clock2">⚡ Turbosync</button>
+        <a class="download" href="faces/AOG-Tactical-Widget-009.clock2" download="AOG-Tactical-Widget-009.clock2">Download file</a>
+        <a class="buy" href="https://robfran.gumroad.com/l/gkwwm">Buy on Gumroad</a>
+        </div>
+      </article>
+      <article class="card" data-search="aog daily widget 002">
+        <img src="img/xlx3zpzs.jpg" alt="AOG Daily Widget preview" width="1080" height="1350" loading="lazy" decoding="async">
+        <h3>AOG Daily Widget <span class="ver">002</span></h3>
+        
+        <div class="actions">
+        <a class="buy buy-only" href="https://robfran.gumroad.com/l/xdjvxe">Buy on Gumroad</a>
+        </div>
+      </article>
+      </div>
+    </section>
+    <section class="group" id="sword-hands">
+        <h2>Sword hands</h2>
+        <p class="note">Sword-hands versions.</p>
+      <div class="grid">
+      <article class="card" data-search="aog-tactical sword hands 012">
+        <img src="img/upl8ymyx.jpg" alt="AOG-Tactical Sword Hands preview" width="1080" height="1350" loading="lazy" decoding="async">
+        <h3>AOG-Tactical Sword Hands <span class="ver">012</span></h3>
+        
+        <div class="actions">
+        <button type="button" class="sync" data-file="AOG-Tactical-003-SH-012.clock2">⚡ Turbosync</button>
+        <a class="download" href="faces/AOG-Tactical-003-SH-012.clock2" download="AOG-Tactical-003-SH-012.clock2">Download file</a>
+        <a class="buy" href="https://robfran.gumroad.com/l/pjblph">Buy on Gumroad</a>
+        </div>
+      </article>
+      <article class="card" data-search="aog-calendar sword hands 010">
+        <img src="img/5l6dqufq.jpg" alt="AOG-Calendar Sword Hands preview" width="1080" height="1350" loading="lazy" decoding="async">
+        <h3>AOG-Calendar Sword Hands <span class="ver">010</span></h3>
+        
+        <div class="actions">
+        <button type="button" class="sync" data-file="AOG-Calendar-001-SH-010.clock2">⚡ Turbosync</button>
+        <a class="download" href="faces/AOG-Calendar-001-SH-010.clock2" download="AOG-Calendar-001-SH-010.clock2">Download file</a>
+        <a class="buy" href="https://robfran.gumroad.com/l/upmlzq">Buy on Gumroad</a>
+        </div>
+      </article>
+      <article class="card" data-search="gmt-aog sword hands 014">
+        <img src="img/4wqlf0p4.jpg" alt="GMT-AOG Sword Hands preview" width="1080" height="1350" loading="lazy" decoding="async">
+        <h3>GMT-AOG Sword Hands <span class="ver">014</span></h3>
+        <p class="free">Free</p>
+        <div class="actions">
+        <button type="button" class="sync" data-file="GMT-AOG-SH-014.clock2">⚡ Turbosync</button>
+        <a class="download" href="faces/GMT-AOG-SH-014.clock2" download="GMT-AOG-SH-014.clock2">Download file</a>
+        <a class="buy" href="https://robfran.gumroad.com/l/zmaoi">Buy on Gumroad</a>
+        </div>
+      </article>
+      <article class="card" data-search="aog sword hands 013">
+        <img src="img/78s54cet.jpg" alt="AOG Sword Hands preview" width="1080" height="1350" loading="lazy" decoding="async">
+        <h3>AOG Sword Hands <span class="ver">013</span></h3>
+        
+        <div class="actions">
+        <button type="button" class="sync" data-file="AOG-SH-013.clock2">⚡ Turbosync</button>
+        <a class="download" href="faces/AOG-SH-013.clock2" download="AOG-SH-013.clock2">Download file</a>
+        <a class="buy" href="https://robfran.gumroad.com/l/ljkitm">Buy on Gumroad</a>
+        </div>
+      </article>
+      <article class="card" data-search="aog chrono sword hands 012">
+        <img src="img/dk1ciyy9.jpg" alt="AOG Chrono Sword Hands preview" width="1080" height="1350" loading="lazy" decoding="async">
+        <h3>AOG Chrono Sword Hands <span class="ver">012</span></h3>
+        
+        <div class="actions">
+        <button type="button" class="sync" data-file="AOG-Chrono-SH-012.clock2">⚡ Turbosync</button>
+        <a class="download" href="faces/AOG-Chrono-SH-012.clock2" download="AOG-Chrono-SH-012.clock2">Download file</a>
+        <a class="buy" href="https://robfran.gumroad.com/l/aqdasm">Buy on Gumroad</a>
+        </div>
+      </article>
+      <article class="card" data-search="aog speed sword hands 010">
+        <img src="img/9rodp35l.jpg" alt="AOG Speed Sword Hands preview" width="1080" height="1350" loading="lazy" decoding="async">
+        <h3>AOG Speed Sword Hands <span class="ver">010</span></h3>
+        
+        <div class="actions">
+        <button type="button" class="sync" data-file="AOG-Speed-SH-010.clock2">⚡ Turbosync</button>
+        <a class="download" href="faces/AOG-Speed-SH-010.clock2" download="AOG-Speed-SH-010.clock2">Download file</a>
+        <a class="buy" href="https://robfran.gumroad.com/l/emdtkr">Buy on Gumroad</a>
+        </div>
+      </article>
+      <article class="card" data-search="3 cubed sword hands 011">
+        <img src="img/l5th4xq0.jpg" alt="3 Cubed Sword Hands preview" width="1080" height="1350" loading="lazy" decoding="async">
+        <h3>3 Cubed Sword Hands <span class="ver">011</span></h3>
+        
+        <div class="actions">
+        <button type="button" class="sync" data-file="3-Cubed-SH-011.clock2">⚡ Turbosync</button>
+        <a class="download" href="faces/3-Cubed-SH-011.clock2" download="3-Cubed-SH-011.clock2">Download file</a>
+        <a class="buy" href="https://robfran.gumroad.com/l/kppugu">Buy on Gumroad</a>
+        </div>
+      </article>
+      <article class="card" data-search="lunar chrono sword hands 012">
+        <img src="img/fi3wp1yq.jpg" alt="Lunar Chrono Sword Hands preview" width="1080" height="1350" loading="lazy" decoding="async">
+        <h3>Lunar Chrono Sword Hands <span class="ver">012</span></h3>
+        
+        <div class="actions">
+        <button type="button" class="sync" data-file="Lunar-Chrono-SH-012.clock2">⚡ Turbosync</button>
+        <a class="download" href="faces/Lunar-Chrono-SH-012.clock2" download="Lunar-Chrono-SH-012.clock2">Download file</a>
+        <a class="buy" href="https://robfran.gumroad.com/l/mbxqi">Buy on Gumroad</a>
+        </div>
+      </article>
+      <article class="card" data-search="rooted chrono sword hands 011">
+        <img src="img/dzz2l1gv.jpg" alt="Rooted Chrono Sword Hands preview" width="1080" height="1350" loading="lazy" decoding="async">
+        <h3>Rooted Chrono Sword Hands <span class="ver">011</span></h3>
+        
+        <div class="actions">
+        <button type="button" class="sync" data-file="Rooted-Chrono-SH-011.clock2">⚡ Turbosync</button>
+        <a class="download" href="faces/Rooted-Chrono-SH-011.clock2" download="Rooted-Chrono-SH-011.clock2">Download file</a>
+        <a class="buy" href="https://robfran.gumroad.com/l/bfupyx">Buy on Gumroad</a>
+        </div>
+      </article>
+      <article class="card" data-search="rooted 30.4 sword hands 010">
+        <img src="img/ywh7e6ox.jpg" alt="Rooted 30.4 Sword Hands preview" width="1080" height="1350" loading="lazy" decoding="async">
+        <h3>Rooted 30.4 Sword Hands <span class="ver">010</span></h3>
+        
+        <div class="actions">
+        <button type="button" class="sync" data-file="Rooted-30.4-SH-010.clock2">⚡ Turbosync</button>
+        <a class="download" href="faces/Rooted-30.4-SH-010.clock2" download="Rooted-30.4-SH-010.clock2">Download file</a>
+        <a class="buy" href="https://robfran.gumroad.com/l/coesxj">Buy on Gumroad</a>
+        </div>
+      </article>
+      </div>
+    </section>
+    <footer>
+      <a href="https://watch-face-collection-gne3.pages.grok.bot/">Full collection page</a>
+      <div><a class="top" href="#search">Back to search</a></div>
+    </footer>
+  </div>
+  <script>
+    (function () {
+      var ready = Object.create(null);
+      var queued = Object.create(null);
+      var queue = [];
+      var active = 0;
+      var MAX = 2;
+      var buttons = [].slice.call(document.querySelectorAll(".sync"));
+
+      function buttonsFor(file) {
+        var out = [];
+        for (var i = 0; i < buttons.length; i++) {
+          if (buttons[i].getAttribute("data-file") === file) out.push(buttons[i]);
+        }
+        return out;
+      }
+
+      function restore(btn) {
+        if (btn.getAttribute("data-waiting") === "1") {
+          btn.textContent = "⚡ Turbosync";
+          btn.removeAttribute("data-waiting");
+        }
+        btn.removeAttribute("aria-busy");
+      }
+
+      function markReady(file) {
+        var list = buttonsFor(file);
+        for (var i = 0; i < list.length; i++) restore(list[i]);
+      }
+
+      function loadOne(file) {
+        active++;
+        fetch("faces/" + file).then(function (res) {
+          if (!res.ok) throw new Error(String(res.status));
+          return res.blob();
+        }).then(function (blob) {
+          ready[file] = new File([blob], file, { type: "application/octet-stream" });
+          markReady(file);
+        }).catch(function () {
+          delete queued[file];
+          var list = buttonsFor(file);
+          for (var i = 0; i < list.length; i++) {
+            list[i].setAttribute("data-state", "error");
+            if (list[i].getAttribute("data-waiting") === "1") {
+              list[i].textContent = "⚡ Turbosync";
+              list[i].removeAttribute("data-waiting");
+            }
+          }
+        }).then(function () {
+          active--;
+          pump();
+        });
+      }
+
+      function pump() {
+        while (active < MAX && queue.length) {
+          loadOne(queue.shift());
+        }
+      }
+
+      function enqueue(file, first) {
+        if (ready[file] || queued[file]) {
+          if (first && queued[file]) {
+            var at = queue.indexOf(file);
+            if (at > 0) {
+              queue.splice(at, 1);
+              queue.unshift(file);
+            }
+          }
+          return;
+        }
+        queued[file] = true;
+        if (first) queue.unshift(file);
+        else queue.push(file);
+        pump();
+      }
+
+      function openDownload(btn) {
+        var card = btn.closest("article");
+        var link = card && card.querySelector("a.download");
+        if (link) link.click();
+      }
+
+      for (var b = 0; b < buttons.length; b++) {
+        buttons[b].addEventListener("click", function (ev) {
+          var btn = ev.currentTarget;
+          var file = btn.getAttribute("data-file");
+          var fileObj = ready[file];
+          if (!fileObj) {
+            if (btn.getAttribute("data-state") === "error") {
+              openDownload(btn);
+              return;
+            }
+            btn.textContent = "Getting ready…";
+            btn.setAttribute("data-waiting", "1");
+            btn.setAttribute("aria-busy", "true");
+            enqueue(file, true);
+            return;
+          }
+          var payload = { files: [fileObj] };
+          var can = false;
+          try {
+            can = !!(navigator.share && navigator.canShare && navigator.canShare(payload));
+          } catch (err) {
+            can = false;
+          }
+          if (!can) {
+            openDownload(btn);
+            return;
+          }
+          navigator.share(payload).catch(function (err) {
+            if (err && err.name === "AbortError") return;
+            openDownload(btn);
+          });
+        });
+      }
+
+      if ("IntersectionObserver" in window) {
+        var io = new IntersectionObserver(function (entries) {
+          for (var i = 0; i < entries.length; i++) {
+            if (!entries[i].isIntersecting) continue;
+            var btn = entries[i].target.querySelector(".sync");
+            if (btn) enqueue(btn.getAttribute("data-file"), false);
+          }
+        }, { rootMargin: "300px 0px" });
+        var cards = document.querySelectorAll(".card");
+        for (var c = 0; c < cards.length; c++) {
+          if (cards[c].querySelector(".sync")) io.observe(cards[c]);
+        }
+      }
+
+      var search = document.getElementById("search");
+      var count = document.getElementById("count");
+      var none = document.getElementById("none");
+      var groups = [].slice.call(document.querySelectorAll("section.group"));
+      var allCards = [].slice.call(document.querySelectorAll(".card"));
+
+      function applyFilter() {
+        var q = search.value.trim().toLowerCase();
+        var shown = 0;
+        for (var i = 0; i < allCards.length; i++) {
+          var hay = allCards[i].getAttribute("data-search") || "";
+          var match = !q || hay.indexOf(q) !== -1;
+          allCards[i].hidden = !match;
+          if (match) shown++;
+        }
+        for (var g = 0; g < groups.length; g++) {
+          var visible = groups[g].querySelector(".card:not([hidden])");
+          groups[g].hidden = !visible;
+        }
+        none.className = shown ? "" : "show";
+        count.textContent = shown === 1 ? "1 face" : shown + " faces";
+      }
+
+      search.addEventListener("input", applyFilter);
+      applyFilter();
+    })();
+  </script>
+</body>
+</html>
