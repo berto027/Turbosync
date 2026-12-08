@@ -1903,11 +1903,13 @@
 
       function loadOne(file) {
         active++;
-        fetch("faces/" + file).then(function (res) {
-          if (!res.ok) throw new Error(String(res.status));
-          return res.blob();
-        }).then(function (blob) {
-          ready[file] = new File([blob], file, { type: "application/octet-stream" });
+        fetch("faces/" + file).then(function (resp) {
+          if (!resp.ok) throw new Error(String(resp.status));
+          return resp.arrayBuffer().then(function (buf) {
+            return new File([buf], file, { type: "" });
+          });
+        }).then(function (sharedFile) {
+          ready[file] = sharedFile;
           markReady(file);
         }).catch(function () {
           delete queued[file];
@@ -1954,6 +1956,12 @@
         if (link) link.click();
       }
 
+      function goToFile(btn, file) {
+        var card = btn.closest("article");
+        var link = card && card.querySelector("a.download");
+        window.location.href = link ? link.href : "faces/" + file;
+      }
+
       for (var b = 0; b < buttons.length; b++) {
         buttons[b].addEventListener("click", function (ev) {
           var btn = ev.currentTarget;
@@ -1978,7 +1986,7 @@
             can = false;
           }
           if (!can) {
-            openDownload(btn);
+            goToFile(btn, file);
             return;
           }
           navigator.share(payload).catch(function (err) {
