@@ -42,7 +42,7 @@
     .top {
       min-height: 0;
       display: grid;
-      grid-template-columns: 1fr 1.15fr;
+      grid-template-columns: 1.22fr 1fr;
       gap: 1.4vmin;
     }
     .card {
@@ -57,91 +57,123 @@
       display: flex;
       flex-direction: column;
       justify-content: center;
-      padding: 2.2vmin 2.8vmin;
+      padding: 2.4vh 2.2vw;
       overflow: hidden;
     }
-    .date-card { padding-right: 8vmin; }
+    .date-card {
+      justify-content: center;
+      gap: 1.2vh;
+      padding-right: 72px;
+    }
     h1 {
       margin: 0;
       color: var(--gold);
-      font-size: clamp(44px, 8.6vmin, 120px);
-      line-height: 0.92;
+      font-size: clamp(72px, 16vh, 220px);
+      line-height: 0.9;
       font-weight: 800;
-      letter-spacing: -0.03em;
+      letter-spacing: -0.035em;
+      white-space: nowrap;
     }
     #date {
-      margin: 0.6vmin 0 0;
-      font-size: clamp(22px, 3.8vmin, 52px);
+      margin: 0;
+      font-size: clamp(28px, 5.4vh, 72px);
       font-weight: 800;
-      line-height: 1.1;
+      line-height: 1.05;
+      white-space: nowrap;
     }
     #clock {
-      margin: 1.2vmin 0 0;
-      font-size: clamp(40px, 7.2vmin, 104px);
+      margin: 0;
+      font-size: clamp(84px, 24vh, 280px);
       font-weight: 800;
-      line-height: 0.95;
-      letter-spacing: -0.03em;
+      line-height: 0.88;
+      letter-spacing: -0.04em;
+      white-space: nowrap;
     }
     #updated {
-      margin: 1vmin 0 0;
+      margin: 0;
       color: var(--soft);
-      font-size: clamp(16px, 2.3vmin, 28px);
+      font-size: clamp(18px, 2.8vh, 36px);
       font-weight: 700;
+    }
+    .weather-card {
+      display: grid;
+      grid-template-rows: minmax(0, 0.9fr) minmax(28vh, 1.15fr);
+      align-content: stretch;
+      height: 100%;
+    }
+    .wx {
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      min-height: 0;
+      padding-bottom: 1.6vh;
     }
     .now {
       display: flex;
       align-items: center;
-      gap: 1.6vmin;
+      gap: 1.4vw;
     }
-    #emoji { font-size: clamp(40px, 7vmin, 96px); line-height: 1; }
+    #emoji { font-size: clamp(72px, 16vh, 200px); line-height: 1; }
     #temp {
-      font-size: clamp(52px, 9.2vmin, 128px);
+      font-size: clamp(80px, 18vh, 220px);
       font-weight: 800;
-      line-height: 0.9;
-      letter-spacing: -0.04em;
+      line-height: 0.86;
+      letter-spacing: -0.045em;
     }
     #cond {
-      margin: 0.4vmin 0 0;
+      margin: 0.4vh 0 0;
       color: var(--orange);
-      font-size: clamp(22px, 3.6vmin, 48px);
+      font-size: clamp(28px, 4.8vh, 64px);
       font-weight: 800;
     }
-    #hilo, #city {
-      margin: 0.2vmin 0 0;
-      font-weight: 700;
-    }
-    #hilo { font-size: clamp(18px, 2.8vmin, 36px); }
-    #city { color: var(--soft); font-size: clamp(16px, 2.3vmin, 30px); }
+    #hilo, #city { margin: 0.15vh 0 0; font-weight: 700; }
+    #hilo { font-size: clamp(22px, 3.6vh, 48px); }
+    #city { color: var(--soft); font-size: clamp(18px, 2.8vh, 38px); }
     .forecast {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 1vmin;
-      margin-top: 1.6vmin;
+      gap: 1.2vw;
+      min-height: 0;
+      height: 100%;
     }
     .cast {
       background: #120e0b;
       border: 2px solid var(--line);
-      border-radius: 1.6vmin;
+      border-radius: 1.6vh;
       text-align: center;
-      padding: 0.8vmin 0.4vmin 1vmin;
       min-width: 0;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 0.6vh;
+      padding: 1.2vh 0.4vw;
+      container-type: size;
     }
-    .cast b { display: block; color: var(--gold); font-size: clamp(16px, 2.4vmin, 30px); }
-    .cast .em { display: block; font-size: clamp(22px, 3.6vmin, 44px); line-height: 1.1; }
-    .cast .hi { display: block; font-size: clamp(16px, 2.3vmin, 28px); font-weight: 800; }
+    .cast b { display: block; color: var(--gold); font-size: clamp(20px, min(12cqh, 22cqw), 44px); }
+    .cast .em { display: block; font-size: clamp(40px, min(34cqh, 52cqw), 120px); line-height: 1; }
+    .cast .hi { display: block; font-size: clamp(20px, min(13cqh, 24cqw), 46px); font-weight: 800; white-space: nowrap; }
     .cast .lo { color: var(--soft); font-weight: 700; }
-    .verse-card { align-items: flex-start; justify-content: center; }
+    .verse-card { align-items: stretch; justify-content: center; }
     #verse {
       margin: 0;
-      font-size: clamp(20px, 3.15vmin, 42px);
+      font-size: clamp(28px, 5.4vh, 68px);
       font-weight: 800;
-      line-height: 1.22;
+      line-height: 1.18;
     }
     #ref {
-      margin: 0.6vmin 0 0;
+      margin: 0.8vh 0 0;
       color: var(--gold);
-      font-size: clamp(16px, 2.4vmin, 32px);
+      font-size: clamp(18px, 3vh, 40px);
       font-weight: 800;
+    }
+    #probe {
+      position: absolute;
+      visibility: hidden;
+      white-space: nowrap;
+      pointer-events: none;
+      left: 0;
+      top: 0;
     }
     #gear {
       position: absolute;
@@ -166,16 +198,18 @@
     @media (orientation: portrait) and (min-width: 701px) {
       .top {
         grid-template-columns: 1fr;
-        grid-template-rows: minmax(0, 0.85fr) minmax(0, 1.15fr);
+        grid-template-rows: minmax(0, 0.82fr) minmax(0, 1.2fr);
       }
-      h1 { font-size: clamp(64px, 11vmin, 148px); }
-      #date { font-size: clamp(28px, 4.6vmin, 64px); }
-      #clock { font-size: clamp(52px, 9.4vmin, 128px); }
-      #temp { font-size: clamp(64px, 12vmin, 150px); }
-      #emoji { font-size: clamp(48px, 9vmin, 120px); }
-      #cond { font-size: clamp(28px, 4.4vmin, 56px); }
-      #verse { font-size: clamp(26px, 3.8vmin, 52px); }
-      #ref { font-size: clamp(20px, 2.8vmin, 36px); }
+      .weather-card { grid-template-rows: minmax(0, 1fr) minmax(20vh, 34%); }
+      h1 { font-size: clamp(80px, 12vw, 190px); }
+      #date { font-size: clamp(32px, 4.6vw, 68px); }
+      #clock { font-size: clamp(76px, 13vw, 210px); }
+      #emoji, #temp { font-size: clamp(76px, 13vw, 200px); }
+      #cond { font-size: clamp(30px, 4.4vw, 60px); }
+      #hilo { font-size: clamp(24px, 3.4vw, 46px); }
+      #city, #updated { font-size: clamp(20px, 2.6vw, 36px); }
+      #verse { font-size: clamp(28px, 4.2vw, 56px); }
+      #ref { font-size: clamp(20px, 2.8vw, 38px); }
     }
     #settings {
       position: fixed;
@@ -267,6 +301,7 @@
   </style>
 </head>
 <body>
+  <div id="probe" aria-hidden="true"></div>
   <main class="app">
     <section class="top">
       <article class="card date-card">
@@ -279,10 +314,12 @@
         <p id="updated">Updated —</p>
       </article>
       <article class="card weather-card">
-        <div class="now"><span id="emoji" aria-hidden="true">⛅</span><span id="temp">--°</span></div>
-        <p id="cond">Loading weather…</p>
-        <p id="hilo"></p>
-        <p id="city">Huntington Beach</p>
+        <div class="wx">
+          <div class="now"><span id="emoji" aria-hidden="true">⛅</span><span id="temp">--°</span></div>
+          <p id="cond">Loading weather…</p>
+          <p id="hilo"></p>
+          <p id="city">Huntington Beach</p>
+        </div>
         <div class="forecast" id="forecast"></div>
       </article>
     </section>
@@ -354,6 +391,44 @@
       document.getElementById("verse").textContent = "\u201C" + verse[0] + "\u201D";
       document.getElementById("ref").textContent = "\u2014 " + verse[1] + " (KJV)";
     }
+    function shrinkToWidth(el, sample, minPx) {
+      el.style.fontSize = "";
+      var size = parseFloat(getComputedStyle(el).fontSize);
+      var probe = document.getElementById("probe");
+      var cs = getComputedStyle(el);
+      probe.style.fontWeight = "800";
+      probe.style.fontFamily = cs.fontFamily;
+      probe.style.letterSpacing = cs.letterSpacing;
+      probe.textContent = sample;
+      var max = el.clientWidth || 1;
+      var guard = 0;
+      while (guard++ < 28 && size > minPx) {
+        probe.style.fontSize = size + "px";
+        if (probe.scrollWidth <= max) break;
+        size = Math.floor(size * 0.94);
+      }
+      el.style.fontSize = size + "px";
+    }
+    function fitType() {
+      if (window.innerWidth <= 700) {
+        ["day", "date", "clock", "verse"].forEach(function (id) {
+          document.getElementById(id).style.fontSize = "";
+        });
+        return;
+      }
+      shrinkToWidth(document.getElementById("day"), "Wednesday", 64);
+      shrinkToWidth(document.getElementById("date"), "September 30, 2026", 24);
+      shrinkToWidth(document.getElementById("clock"), "12:00 PM", 72);
+      var verse = document.getElementById("verse");
+      verse.style.fontSize = "";
+      var size = parseFloat(getComputedStyle(verse).fontSize);
+      var de = document.documentElement;
+      var guard = 0;
+      while (guard++ < 18 && de.scrollHeight > de.clientHeight + 1 && size > 22) {
+        size = Math.floor(size * 0.92);
+        verse.style.fontSize = size + "px";
+      }
+    }
     function visual(code, isDay) {
       var day = isDay !== false;
       if (code === 0) return [day ? "Clear" : "Clear Night", day ? "\u2600\uFE0F" : "\uD83C\uDF19"];
@@ -406,6 +481,7 @@
           box.appendChild(card);
         }
         document.getElementById("updated").textContent = "Updated " + clockText(new Date());
+        fitType();
       }).catch(function () {
         document.getElementById("cond").textContent = "Weather unavailable";
         document.getElementById("updated").textContent = "Updated " + clockText(new Date());
@@ -493,7 +569,9 @@
       });
     });
     tick();
+    fitType();
     setInterval(tick, 1000);
+    window.addEventListener("resize", fitType);
     paintPlace();
     fetchWeather();
     setInterval(fetchWeather, 30 * 60 * 1000);
