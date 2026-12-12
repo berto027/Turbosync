@@ -1,0 +1,17 @@
+{
+  "name": "Daily Dashboard",
+  "short_name": "Dashboard",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0E0B08",
+  "theme_color": "#0E0B08",
+  "icons": [
+    {
+      "src": "icon-180.png",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

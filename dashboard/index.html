@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0E0B08">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Daily Dashboard">
+  <title>Daily Dashboard</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icon-180.png">
+  <link rel="icon" href="icon-180.png">
+  <style>
+    :root {
+      --gold: #FFC24D;
+      --orange: #FF9A3C;
+      --cream: #FFF8EC;
+      --soft: #E8D9BE;
+      --bg: #0E0B08;
+      --card: #1B1510;
+      --line: rgba(255, 194, 77, 0.38);
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; height: 100%; background: var(--bg); color: var(--cream); }
+    body {
+      font-family: system-ui, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      -webkit-text-size-adjust: 100%;
+    }
+    .app {
+      height: 100dvh;
+      display: grid;
+      grid-template-rows: minmax(0, 1fr) auto;
+      gap: 1.4vmin;
+      padding:
+        calc(1.5vmin + env(safe-area-inset-top))
+        calc(1.8vmin + env(safe-area-inset-right))
+        calc(1.5vmin + env(safe-area-inset-bottom))
+        calc(1.8vmin + env(safe-area-inset-left));
+      overflow: hidden;
+    }
+    .top {
+      min-height: 0;
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 1.4vmin;
+    }
+    .card {
+      background: linear-gradient(180deg, #241910 0%, #16110d 100%);
+      border: 2px solid var(--line);
+      border-radius: 2.4vmin;
+      min-width: 0;
+      min-height: 0;
+      position: relative;
+    }
+    .date-card, .weather-card, .verse-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 2.2vmin 2.8vmin;
+      overflow: hidden;
+    }
+    .date-card { padding-right: 8vmin; }
+    h1 {
+      margin: 0;
+      color: var(--gold);
+      font-size: clamp(44px, 8.6vmin, 120px);
+      line-height: 0.92;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+    }
+    #date {
+      margin: 0.6vmin 0 0;
+      font-size: clamp(22px, 3.8vmin, 52px);
+      font-weight: 800;
+      line-height: 1.1;
+    }
+    #clock {
+      margin: 1.2vmin 0 0;
+      font-size: clamp(40px, 7.2vmin, 104px);
+      font-weight: 800;
+      line-height: 0.95;
+      letter-spacing: -0.03em;
+    }
+    #updated {
+      margin: 1vmin 0 0;
+      color: var(--soft);
+      font-size: clamp(16px, 2.3vmin, 28px);
+      font-weight: 700;
+    }
+    .now {
+      display: flex;
+      align-items: center;
+      gap: 1.6vmin;
+    }
+    #emoji { font-size: clamp(40px, 7vmin, 96px); line-height: 1; }
+    #temp {
+      font-size: clamp(52px, 9.2vmin, 128px);
+      font-weight: 800;
+      line-height: 0.9;
+      letter-spacing: -0.04em;
+    }
+    #cond {
+      margin: 0.4vmin 0 0;
+      color: var(--orange);
+      font-size: clamp(22px, 3.6vmin, 48px);
+      font-weight: 800;
+    }
+    #hilo, #city {
+      margin: 0.2vmin 0 0;
+      font-weight: 700;
+    }
+    #hilo { font-size: clamp(18px, 2.8vmin, 36px); }
+    #city { color: var(--soft); font-size: clamp(16px, 2.3vmin, 30px); }
+    .forecast {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1vmin;
+      margin-top: 1.6vmin;
+    }
+    .cast {
+      background: #120e0b;
+      border: 2px solid var(--line);
+      border-radius: 1.6vmin;
+      text-align: center;
+      padding: 0.8vmin 0.4vmin 1vmin;
+      min-width: 0;
+    }
+    .cast b { display: block; color: var(--gold); font-size: clamp(16px, 2.4vmin, 30px); }
+    .cast .em { display: block; font-size: clamp(22px, 3.6vmin, 44px); line-height: 1.1; }
+    .cast .hi { display: block; font-size: clamp(16px, 2.3vmin, 28px); font-weight: 800; }
+    .cast .lo { color: var(--soft); font-weight: 700; }
+    .verse-card { align-items: flex-start; justify-content: center; }
+    #verse {
+      margin: 0;
+      font-size: clamp(20px, 3.15vmin, 42px);
+      font-weight: 800;
+      line-height: 1.22;
+    }
+    #ref {
+      margin: 0.6vmin 0 0;
+      color: var(--gold);
+      font-size: clamp(16px, 2.4vmin, 32px);
+      font-weight: 800;
+    }
+    #gear {
+      position: absolute;
+      top: 1.2vmin;
+      right: 1.2vmin;
+      z-index: 2;
+      width: 6.2vmin;
+      height: 6.2vmin;
+      min-width: 48px;
+      min-height: 48px;
+      border-radius: 50%;
+      border: 2px solid var(--gold);
+      background: #241910;
+      color: var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      padding: 0;
+    }
+    #gear svg { width: 58%; height: 58%; }
+    @media (orientation: portrait) and (min-width: 701px) {
+      .top {
+        grid-template-columns: 1fr;
+        grid-template-rows: minmax(0, 0.85fr) minmax(0, 1.15fr);
+      }
+      h1 { font-size: clamp(64px, 11vmin, 148px); }
+      #date { font-size: clamp(28px, 4.6vmin, 64px); }
+      #clock { font-size: clamp(52px, 9.4vmin, 128px); }
+      #temp { font-size: clamp(64px, 12vmin, 150px); }
+      #emoji { font-size: clamp(48px, 9vmin, 120px); }
+      #cond { font-size: clamp(28px, 4.4vmin, 56px); }
+      #verse { font-size: clamp(26px, 3.8vmin, 52px); }
+      #ref { font-size: clamp(20px, 2.8vmin, 36px); }
+    }
+    #settings {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.72);
+      z-index: 5;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4vmin;
+    }
+    #settings[hidden] { display: none; }
+    .panel {
+      width: min(40rem, 100%);
+      max-height: 100%;
+      overflow: auto;
+      background: #1B1510;
+      border: 3px solid var(--gold);
+      border-radius: 18px;
+      padding: 1.2rem 1.2rem 1.4rem;
+    }
+    .panel h2 { margin: 0 0 0.6rem; color: var(--gold); font-size: 2rem; }
+    .panel label, .panel p { font-size: 1.25rem; font-weight: 800; }
+    .row { display: flex; gap: 0.6rem; }
+    .panel input {
+      flex: 1;
+      font: inherit;
+      font-size: 1.3rem;
+      font-weight: 700;
+      padding: 0.7rem 0.8rem;
+      border-radius: 12px;
+      border: 3px solid var(--gold);
+      background: #120e0b;
+      color: var(--cream);
+      min-width: 0;
+    }
+    .panel button, .hit {
+      font: inherit;
+      font-size: 1.2rem;
+      font-weight: 800;
+      background: var(--gold);
+      color: #140F0C;
+      border: none;
+      border-radius: 12px;
+      min-height: 3.2rem;
+      padding: 0.6rem 0.9rem;
+      cursor: pointer;
+    }
+    .panel button.ghost, .hit {
+      display: block;
+      width: 100%;
+      margin-top: 0.6rem;
+      background: transparent;
+      color: var(--cream);
+      border: 3px solid var(--gold);
+      text-align: left;
+    }
+    .units { display: flex; gap: 0.6rem; margin: 0.4rem 0 0.8rem; }
+    .units button { flex: 1; }
+    .units button[aria-pressed="true"] { background: var(--orange); }
+    #msg { color: var(--soft); font-size: 1.15rem; font-weight: 700; min-height: 1.4em; }
+    @media (max-width: 700px) {
+      html, body { height: auto; overflow: auto; }
+      .app {
+        height: auto;
+        min-height: 100dvh;
+        overflow: visible;
+        display: block;
+        padding: calc(12px + env(safe-area-inset-top)) 12px calc(20px + env(safe-area-inset-bottom));
+      }
+      .top { display: block; }
+      .card { margin-bottom: 12px; border-radius: 18px; }
+      .date-card, .weather-card, .verse-card { padding: 16px 16px 18px; }
+      .date-card { padding-right: 72px; }
+      h1 { font-size: 3.4rem; }
+      #date { font-size: 1.7rem; }
+      #clock { font-size: 3rem; }
+      #updated, #city { font-size: 1.15rem; }
+      #emoji { font-size: 3.2rem; }
+      #temp { font-size: 4rem; }
+      #cond { font-size: 1.8rem; }
+      #hilo { font-size: 1.35rem; }
+      .cast b, .cast .hi { font-size: 1.15rem; }
+      .cast .em { font-size: 2rem; }
+      #verse { font-size: 1.55rem; }
+      #ref { font-size: 1.2rem; }
+      #gear { width: 56px; height: 56px; top: 10px; right: 10px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="app">
+    <section class="top">
+      <article class="card date-card">
+        <button id="gear" type="button" aria-label="Settings">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M19.4 13.5a7.7 7.7 0 0 0 .1-1.5 7.7 7.7 0 0 0-.1-1.5l2-1.6-2-3.4-2.4 1a7.6 7.6 0 0 0-2.6-1.5L14 2h-4l-.4 2.5a7.6 7.6 0 0 0-2.6 1.5l-2.4-1-2 3.4 2 1.6a7.7 7.7 0 0 0-.1 1.5 7.7 7.7 0 0 0 .1 1.5l-2 1.6 2 3.4 2.4-1a7.6 7.6 0 0 0 2.6 1.5L10 22h4l.4-2.5a7.6 7.6 0 0 0 2.6-1.5l2.4 1 2-3.4-2-1.6zM12 15.5A3.5 3.5 0 1 1 12 8.5a3.5 3.5 0 0 1 0 7z"/></svg>
+        </button>
+        <h1 id="day">Friday</h1>
+        <p id="date">December 11, 2026</p>
+        <p id="clock">9:50 PM</p>
+        <p id="updated">Updated —</p>
+      </article>
+      <article class="card weather-card">
+        <div class="now"><span id="emoji" aria-hidden="true">⛅</span><span id="temp">--°</span></div>
+        <p id="cond">Loading weather…</p>
+        <p id="hilo"></p>
+        <p id="city">Huntington Beach</p>
+        <div class="forecast" id="forecast"></div>
+      </article>
+    </section>
+    <article class="card verse-card">
+      <p id="verse"></p>
+      <p id="ref"></p>
+    </article>
+  </main>
+  <div id="settings" hidden>
+    <div class="panel" role="dialog" aria-modal="true" aria-labelledby="settings-title">
+      <h2 id="settings-title">Settings</h2>
+      <label for="cityq">City</label>
+      <div class="row">
+        <input id="cityq" type="search" placeholder="Type a city" autocomplete="off" enterkeyhint="search">
+        <button id="find" type="button">Search</button>
+      </div>
+      <div id="results"></div>
+      <button id="locate" class="ghost" type="button">Use my location</button>
+      <p>Temperature</p>
+      <div class="units">
+        <button type="button" id="unit-f" data-unit="fahrenheit" aria-pressed="true">°F</button>
+        <button type="button" id="unit-c" data-unit="celsius" aria-pressed="false">°C</button>
+      </div>
+      <p id="msg"></p>
+      <button id="done" type="button">Done</button>
+    </div>
+  </div>
+  <script>
+    var VERSES = [["The LORD is my shepherd; I shall not want.", "Psalm 23:1"], ["This is the day which the LORD hath made.", "Psalm 118:24"], ["I can do all things through Christ which strengtheneth me.", "Philippians 4:13"], ["Trust in the LORD with all thine heart.", "Proverbs 3:5"], ["The LORD is my light and my salvation; whom shall I fear?", "Psalm 27:1"], ["Be strong and of a good courage; for the LORD thy God is with thee.", "Joshua 1:9"], ["Cast thy burden upon the LORD, and he shall sustain thee.", "Psalm 55:22"], ["The joy of the LORD is your strength.", "Nehemiah 8:10"], ["Come unto me, all ye that labour and are heavy laden.", "Matthew 11:28"], ["Peace I leave with you, my peace I give unto you.", "John 14:27"], ["God is our refuge and strength, a very present help in trouble.", "Psalm 46:1"], ["The LORD bless thee, and keep thee.", "Numbers 6:24"], ["Be still, and know that I am God.", "Psalm 46:10"], ["Fear thou not; for I am with thee: be not dismayed; for I am thy God.", "Isaiah 41:10"], ["Weeping may endure for a night, but joy cometh in the morning.", "Psalm 30:5"], ["Thy word is a lamp unto my feet, and a light unto my path.", "Psalm 119:105"], ["A merry heart doeth good like a medicine.", "Proverbs 17:22"], ["I will lift up mine eyes unto the hills, from whence cometh my help.", "Psalm 121:1"], ["My help cometh from the LORD, which made heaven and earth.", "Psalm 121:2"], ["They that wait upon the LORD shall renew their strength.", "Isaiah 40:31"], ["The LORD is my strength and my shield.", "Psalm 28:7"], ["O give thanks unto the LORD; for he is good.", "Psalm 107:1"], ["All things work together for good to them that love God.", "Romans 8:28"], ["God hath not given us the spirit of fear; but of power, and of love.", "2 Timothy 1:7"], ["The LORD shall preserve thy going out and thy coming in.", "Psalm 121:8"], ["They are new every morning: great is thy faithfulness.", "Lamentations 3:22-23"], ["Thou wilt keep him in perfect peace, whose mind is stayed on thee.", "Isaiah 26:3"], ["The eternal God is thy refuge, and underneath are the everlasting arms.", "Deuteronomy 33:27"], ["I will never leave thee, nor forsake thee.", "Hebrews 13:5"], ["Be of good cheer; I have overcome the world.", "John 16:33"], ["Surely goodness and mercy shall follow me all the days of my life.", "Psalm 23:6"], ["He maketh me to lie down in green pastures.", "Psalm 23:2"], ["O taste and see that the LORD is good.", "Psalm 34:8"], ["The LORD is nigh unto them that are of a broken heart.", "Psalm 34:18"], ["Delight thyself also in the LORD.", "Psalm 37:4"], ["Commit thy way unto the LORD; trust also in him.", "Psalm 37:5"], ["In every thing give thanks.", "1 Thessalonians 5:18"], ["Be careful for nothing; but in every thing by prayer.", "Philippians 4:6"], ["The peace of God, which passeth all understanding, shall keep your hearts.", "Philippians 4:7"], ["My God shall supply all your need.", "Philippians 4:19"], ["I know the thoughts that I think toward you, saith the LORD, thoughts of peace.", "Jeremiah 29:11"], ["The LORD thy God in the midst of thee is mighty.", "Zephaniah 3:17"], ["The LORD is good, a strong hold in the day of trouble.", "Nahum 1:7"], ["He giveth power to the faint.", "Isaiah 40:29"], ["Casting all your care upon him; for he careth for you.", "1 Peter 5:7"], ["The LORD is gracious, and full of compassion.", "Psalm 145:8"], ["Bless the LORD, O my soul, and forget not all his benefits.", "Psalm 103:2"], ["He healeth the broken in heart, and bindeth up their wounds.", "Psalm 147:3"], ["Let all your things be done with charity.", "1 Corinthians 16:14"], ["Be ye kind one to another, tenderhearted, forgiving one another.", "Ephesians 4:32"], ["Now abideth faith, hope, charity; but the greatest of these is charity.", "1 Corinthians 13:13"], ["The LORD will bless his people with peace.", "Psalm 29:11"], ["The LORD is my rock, and my fortress, and my deliverer.", "Psalm 18:2"], ["Rest in the LORD, and wait patiently for him.", "Psalm 37:7"], ["Why art thou cast down, O my soul?... hope thou in God.", "Psalm 42:11"], ["Create in me a clean heart, O God; and renew a right spirit within me.", "Psalm 51:10"], ["The LORD is good to all.", "Psalm 145:9"], ["The LORD is my portion, saith my soul; therefore will I hope in him.", "Lamentations 3:24"], ["Great is thy faithfulness.", "Lamentations 3:23"], ["The LORD is good unto them that wait for him.", "Lamentations 3:25"], ["The LORD God is a sun and shield.", "Psalm 84:11"], ["Every good gift and every perfect gift is from above.", "James 1:17"], ["The LORD is my strength and song, and is become my salvation.", "Psalm 118:14"], ["Under his wings shalt thou trust.", "Psalm 91:4"], ["Let not your heart be troubled: ye believe in God, believe also in me.", "John 14:1"], ["I have loved thee with an everlasting love.", "Jeremiah 31:3"], ["The LORD hath done great things for us; whereof we are glad.", "Psalm 126:3"], ["He hath made every thing beautiful in his time.", "Ecclesiastes 3:11"], ["The LORD make his face shine upon thee, and be gracious unto thee.", "Numbers 6:25"], ["Charity suffereth long, and is kind.", "1 Corinthians 13:4"], ["Behold, I will do a new thing; now it shall spring forth.", "Isaiah 43:19"], ["The God of all grace shall make you perfect, stablish, strengthen, settle you.", "1 Peter 5:10"]];
+    var KEY = "fd-daily-dashboard";
+    var DEFAULTS = { city: "Huntington Beach", lat: 33.6595, lon: -117.9988, unit: "fahrenheit" };
+    var place = load();
+    var tz = null;
+
+    function load() {
+      try {
+        var saved = JSON.parse(localStorage.getItem(KEY) || "null");
+        if (saved && typeof saved.lat === "number" && typeof saved.lon === "number") {
+          saved.unit = saved.unit === "celsius" ? "celsius" : "fahrenheit";
+          saved.city = saved.city || "Huntington Beach";
+          return saved;
+        }
+      } catch (e) {}
+      return { city: DEFAULTS.city, lat: DEFAULTS.lat, lon: DEFAULTS.lon, unit: DEFAULTS.unit };
+    }
+    function save(next) {
+      place = next;
+      localStorage.setItem(KEY, JSON.stringify(place));
+      paintPlace();
+      fetchWeather();
+    }
+    function dayOfYear(d) {
+      var start = new Date(d.getFullYear(), 0, 0);
+      return Math.floor((d - start - (d.getTimezoneOffset() - start.getTimezoneOffset()) * 60000) / 86400000);
+    }
+    function withZone(opts) {
+      if (tz) opts.timeZone = tz;
+      return opts;
+    }
+    function clockText(d) {
+      return d.toLocaleTimeString("en-US", withZone({ hour: "numeric", minute: "2-digit", hour12: true }));
+    }
+    function tick() {
+      var now = new Date();
+      document.getElementById("day").textContent = now.toLocaleDateString("en-US", withZone({ weekday: "long" }));
+      document.getElementById("date").textContent = now.toLocaleDateString("en-US", withZone({ month: "long", day: "numeric", year: "numeric" }));
+      document.getElementById("clock").textContent = clockText(now);
+      var verse = VERSES[dayOfYear(now) % VERSES.length];
+      document.getElementById("verse").textContent = "\u201C" + verse[0] + "\u201D";
+      document.getElementById("ref").textContent = "\u2014 " + verse[1] + " (KJV)";
+    }
+    function visual(code, isDay) {
+      var day = isDay !== false;
+      if (code === 0) return [day ? "Clear" : "Clear Night", day ? "\u2600\uFE0F" : "\uD83C\uDF19"];
+      if (code === 1) return ["Mostly Clear", day ? "\uD83C\uDF24\uFE0F" : "\uD83C\uDF19"];
+      if (code === 2) return ["Partly Cloudy", day ? "\u26C5" : "\u2601\uFE0F"];
+      if (code === 3) return ["Cloudy", "\u2601\uFE0F"];
+      if (code === 45 || code === 48) return ["Foggy", "\uD83C\uDF2B\uFE0F"];
+      if (code >= 51 && code <= 57) return ["Drizzle", "\uD83C\uDF26\uFE0F"];
+      if (code >= 61 && code <= 67) return ["Rain", "\uD83C\uDF27\uFE0F"];
+      if (code >= 71 && code <= 77) return ["Snow", "\u2744\uFE0F"];
+      if (code >= 80 && code <= 82) return ["Showers", "\uD83C\uDF27\uFE0F"];
+      if (code === 85 || code === 86) return ["Snow Showers", "\uD83C\uDF28\uFE0F"];
+      if (code >= 95) return ["Thunderstorm", "\u26C8\uFE0F"];
+      return ["Weather", "\u2601\uFE0F"];
+    }
+    function paintPlace() {
+      document.getElementById("city").textContent = place.city;
+      document.getElementById("unit-f").setAttribute("aria-pressed", place.unit === "fahrenheit" ? "true" : "false");
+      document.getElementById("unit-c").setAttribute("aria-pressed", place.unit === "celsius" ? "true" : "false");
+    }
+    function fetchWeather() {
+      var unit = place.unit === "celsius" ? "celsius" : "fahrenheit";
+      var url = "https://api.open-meteo.com/v1/forecast?latitude=" + place.lat +
+        "&longitude=" + place.lon +
+        "&current=temperature_2m,weather_code,is_day" +
+        "&daily=weather_code,temperature_2m_max,temperature_2m_min" +
+        "&temperature_unit=" + unit + "&timezone=auto&forecast_days=4";
+      fetch(url).then(function (res) {
+        if (!res.ok) throw new Error(String(res.status));
+        return res.json();
+      }).then(function (j) {
+        var now = visual(j.current.weather_code, j.current.is_day === 1);
+        document.getElementById("emoji").textContent = now[1];
+        document.getElementById("temp").textContent = Math.round(j.current.temperature_2m) + "\u00B0";
+        document.getElementById("cond").textContent = now[0];
+        document.getElementById("hilo").textContent = "High " + Math.round(j.daily.temperature_2m_max[0]) + "\u00B0   Low " + Math.round(j.daily.temperature_2m_min[0]) + "\u00B0";
+        tz = j.timezone || tz;
+        tick();
+        var box = document.getElementById("forecast");
+        box.textContent = "";
+        for (var i = 1; i <= 3; i++) {
+          var parts = j.daily.time[i].split("-");
+          var when = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+          var look = visual(j.daily.weather_code[i], true);
+          var card = document.createElement("div");
+          card.className = "cast";
+          card.innerHTML = "<b>" + when.toLocaleDateString("en-US", { weekday: "short" }) + "</b>" +
+            "<span class=\"em\">" + look[1] + "</span>" +
+            "<span class=\"hi\">" + Math.round(j.daily.temperature_2m_max[i]) + "\u00B0 <span class=\"lo\">" + Math.round(j.daily.temperature_2m_min[i]) + "\u00B0</span></span>";
+          box.appendChild(card);
+        }
+        document.getElementById("updated").textContent = "Updated " + clockText(new Date());
+      }).catch(function () {
+        document.getElementById("cond").textContent = "Weather unavailable";
+        document.getElementById("updated").textContent = "Updated " + clockText(new Date());
+      });
+    }
+    function openSettings() {
+      document.getElementById("settings").hidden = false;
+      document.getElementById("cityq").value = "";
+      document.getElementById("results").textContent = "";
+      document.getElementById("msg").textContent = place.city;
+      document.getElementById("cityq").focus();
+    }
+    function closeSettings() { document.getElementById("settings").hidden = true; }
+    function showResults(list) {
+      var box = document.getElementById("results");
+      box.textContent = "";
+      if (!list.length) {
+        document.getElementById("msg").textContent = "No city found. Try another name.";
+        return;
+      }
+      document.getElementById("msg").textContent = "";
+      list.forEach(function (item) {
+        var btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "hit";
+        btn.textContent = item.name;
+        btn.addEventListener("click", function () {
+          save({ city: item.name, lat: item.lat, lon: item.lon, unit: place.unit });
+          closeSettings();
+        });
+        box.appendChild(btn);
+      });
+    }
+    function searchCity() {
+      var q = document.getElementById("cityq").value.trim();
+      if (!q) return;
+      document.getElementById("msg").textContent = "Searching…";
+      fetch("https://geocoding-api.open-meteo.com/v1/search?name=" + encodeURIComponent(q) + "&count=6&language=en&format=json")
+        .then(function (res) { return res.json(); })
+        .then(function (j) {
+          var list = (j.results || []).map(function (r) {
+            return { name: [r.name, r.admin1, r.country_code].filter(Boolean).join(", "), lat: r.latitude, lon: r.longitude };
+          });
+          showResults(list);
+        })
+        .catch(function () { document.getElementById("msg").textContent = "Search did not work. Try again."; });
+    }
+    document.getElementById("gear").addEventListener("click", openSettings);
+    document.getElementById("done").addEventListener("click", closeSettings);
+    document.getElementById("settings").addEventListener("click", function (ev) {
+      if (ev.target.id === "settings") closeSettings();
+    });
+    document.getElementById("find").addEventListener("click", searchCity);
+    document.getElementById("cityq").addEventListener("keydown", function (ev) {
+      if (ev.key === "Enter") searchCity();
+    });
+    document.getElementById("locate").addEventListener("click", function () {
+      if (!navigator.geolocation) {
+        document.getElementById("msg").textContent = "This browser has no location. Search for a city.";
+        return;
+      }
+      document.getElementById("msg").textContent = "Finding you…";
+      navigator.geolocation.getCurrentPosition(function (pos) {
+        var lat = pos.coords.latitude;
+        var lon = pos.coords.longitude;
+        fetch("https://geocoding-api.open-meteo.com/v1/reverse?latitude=" + lat + "&longitude=" + lon + "&language=en&format=json")
+          .then(function (res) { return res.json(); })
+          .then(function (j) {
+            var hit = j.results && j.results[0];
+            var name = hit ? [hit.name, hit.admin1].filter(Boolean).join(", ") : "My location";
+            save({ city: name, lat: lat, lon: lon, unit: place.unit });
+            closeSettings();
+          })
+          .catch(function () {
+            save({ city: "My location", lat: lat, lon: lon, unit: place.unit });
+            closeSettings();
+          });
+      }, function () {
+        document.getElementById("msg").textContent = "Location is off. Search for a city instead.";
+      }, { enableHighAccuracy: false, timeout: 8000 });
+    });
+    Array.prototype.forEach.call(document.querySelectorAll("[data-unit]"), function (btn) {
+      btn.addEventListener("click", function () {
+        save({ city: place.city, lat: place.lat, lon: place.lon, unit: btn.getAttribute("data-unit") });
+      });
+    });
+    tick();
+    setInterval(tick, 1000);
+    paintPlace();
+    fetchWeather();
+    setInterval(fetchWeather, 30 * 60 * 1000);
+    document.addEventListener("visibilitychange", function () {
+      if (!document.hidden) fetchWeather();
+    });
+  </script>
+</body>
+</html>
